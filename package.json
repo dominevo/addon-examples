@@ -18,7 +18,7 @@
     "check:changelog": "tsx scripts/check-changelog-unreleased.ts"
   },
   "devDependencies": {
-    "@camstack/types": "1.2.427",
+    "@camstack/types": "1.2.500",
     "tsx": "^4.20.6",
     "typescript": "~5.9.3",
     "zod": "^4.3.6"

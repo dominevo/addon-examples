@@ -71,6 +71,8 @@ export function createExampleDeviceProvider(events: ExampleDeviceEvents): Exampl
     supportsDiscovery: async () => false,
     discoverDevices: async () => [],
     getDiscoveryParamsSchema: async () => null,
+    getDiscoveryModes: async () => [],
+    classifyDiscoveryHits: async () => [],
     getManualCreationType: async () => ({ deviceType: DeviceType.Generic }),
     adoptDiscoveredDevice: async () => {
       throw new Error(NOT_SUPPORTED)

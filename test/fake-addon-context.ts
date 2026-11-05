@@ -7,7 +7,14 @@
  * service fails by name.
  */
 import { createRequire } from 'node:module'
-import type { AddonContext, EventFilter, IEventBus, SystemEvent } from '@camstack/types'
+import type {
+  AddonContext,
+  DeviceManagerApi,
+  EventFilter,
+  IEventBus,
+  RecordsAccess,
+  SystemEvent,
+} from '@camstack/types'
 
 const require = createRequire(import.meta.url)
 
@@ -23,12 +30,18 @@ export interface FakeAddonContextOptions {
   readonly id?: string
   readonly localNodeId?: string
   readonly store?: Readonly<Record<string, unknown>>
+  /** A records door, e.g. `makeInMemoryRecords(id).records`. Absent: `ctx.records` is undefined. */
+  readonly records?: RecordsAccess
+  /** Replaces members of `ctx.kernel.devices`; the rest still throw by name. */
+  readonly devices?: Partial<DeviceManagerApi>
 }
 
 export interface FakeAddonHarness {
   readonly ctx: AddonContext
   readonly lines: readonly CapturedLog[]
   readonly events: readonly SystemEvent[]
+  /** The per-device settings stores (`ctx.settings.*DeviceStore`), by device id. */
+  readonly deviceStores: ReadonlyMap<number, Record<string, unknown>>
 }
 
 function unused(name: string): () => never {
@@ -72,7 +85,9 @@ function recordingLogger(lines: CapturedLog[]): AddonContext['logger'] {
   return logger
 }
 
-function fakeDevices(): AddonContext['kernel']['devices'] {
+function fakeDevices(
+  overrides: Partial<DeviceManagerApi> = {},
+): AddonContext['kernel']['devices'] {
   return {
     create: unused('kernel.devices.create'),
     allocateDeviceId: unused('kernel.devices.allocateDeviceId'),
@@ -88,18 +103,27 @@ function fakeDevices(): AddonContext['kernel']['devices'] {
     applyDerivedSpec: unused('kernel.devices.applyDerivedSpec'),
     getAll: unused('kernel.devices.getAll'),
     getChildren: unused('kernel.devices.getChildren'),
+    ...overrides,
   }
 }
 
-function fakeSettings(store: Readonly<Record<string, unknown>>): SettingsView {
+function fakeSettings(
+  store: Readonly<Record<string, unknown>>,
+  deviceStores: Map<number, Record<string, unknown>>,
+): SettingsView {
   return {
     readAddonStore: async () => ({ ...store }),
     writeAddonStore: unused('settings.writeAddonStore'),
-    readDeviceStoreBatch: unused('settings.readDeviceStoreBatch'),
-    listDeviceStoreIds: unused('settings.listDeviceStoreIds'),
-    readDeviceStore: unused('settings.readDeviceStore'),
-    writeDeviceStore: unused('settings.writeDeviceStore'),
-    clearDeviceStore: unused('settings.clearDeviceStore'),
+    readDeviceStoreBatch: async (ids) =>
+      new Map(ids.map((id): [number, Record<string, unknown>] => [id, { ...deviceStores.get(id) }])),
+    listDeviceStoreIds: async () => [...deviceStores.keys()],
+    readDeviceStore: async (id) => ({ ...deviceStores.get(id) }),
+    writeDeviceStore: async (id, patch) => {
+      deviceStores.set(id, { ...deviceStores.get(id), ...patch })
+    },
+    clearDeviceStore: async (id) => {
+      deviceStores.delete(id)
+    },
     getSection: unused('settings.getSection'),
     setSection: unused('settings.setSection'),
     readDeviceRuntimeState: unused('settings.readDeviceRuntimeState'),
@@ -141,15 +165,18 @@ class RecordingBus implements IEventBus {
 export function createFakeAddonContext(options: FakeAddonContextOptions = {}): FakeAddonHarness {
   const lines: CapturedLog[] = []
   const bus = new RecordingBus()
+  const deviceStores = new Map<number, Record<string, unknown>>()
   const ctx: AddonContext = {
     id: options.id ?? 'test-addon',
     logger: recordingLogger(lines),
     eventBus: bus,
+    debug: () => undefined,
     addonConfig: {},
     dataDir: '/tmp/camstack-example-addon',
     nodeDataDir: '/tmp/camstack-example',
-    kernel: { localNodeId: options.localNodeId ?? 'hub', devices: fakeDevices() },
-    settings: fakeSettings(options.store ?? {}),
+    kernel: { localNodeId: options.localNodeId ?? 'hub', devices: fakeDevices(options.devices) },
+    settings: fakeSettings(options.store ?? {}, deviceStores),
+    ...(options.records === undefined ? {} : { records: options.records }),
     api: createApi(),
     deps: {
       ensureBinary: unused('deps.ensureBinary'),
@@ -166,5 +193,5 @@ export function createFakeAddonContext(options: FakeAddonContextOptions = {}): F
     onCapabilityStateChange: unused('onCapabilityStateChange'),
     addDisposer: () => () => undefined,
   }
-  return { ctx, lines, events: bus.events }
+  return { ctx, lines, events: bus.events, deviceStores }
 }
