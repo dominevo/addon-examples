@@ -1,10 +1,15 @@
 # CamStack addon examples
 
-Two packages that show how an addon is built, tested, and published.
+Five packages that show how an addon is built, tested, and published. Integrations
+have no addon-level settings: each connection is an instance record that the operator
+adds on the Connectivity page.
 
 | Package | What it shows |
 | --- | --- |
-| [`packages/hello-notifier`](packages/hello-notifier) | One addon in one package. `log-destination` provider, keychain `password` setting, `ctx.eventBus` + `EventCategory`, `constructor() { super({}) }`. |
+| [`packages/hello-notifier`](packages/hello-notifier) | One addon in one package. `log-destination` provider, destinations as instance records with a keychain token (`defineEntryKind`, `RecordIntegrationInstances`), `ctx.eventBus` + `EventCategory`, `constructor() { super({}) }`. |
+| [`packages/example-device-integration`](packages/example-device-integration) | A `devices` integration: typed account record with a secret, test, discovery to adoption, a Gateway as a sibling, `integrationId` on every device, per-device store, and per-device data cleaned by a `device-removal-hook`. |
+| [`packages/example-service-integration`](packages/example-service-integration) | A `services` integration: typed webhook connection with a keychain secret, test, and the `log-destination` it provides. |
+| [`packages/example-exporter`](packages/example-exporter) | A `device-export` addon with several targets: exposure keyed by instance id, an `addon-action-button` in the instance form, and a per-instance state record. |
 | [`packages/example-bundle`](packages/example-bundle) | One package, three addons. Placement, a shared runner group, capabilities, a pip requirements file, and the rest of the manifest keys. |
 
 The matching guide is the docs page `develop/addon-examples`.
@@ -74,6 +79,9 @@ hub is running.
 npm run build
 npm run test
 npm publish --workspace @camstack/addon-hello-notifier --access public
+npm publish --workspace @camstack/addon-example-device-integration --access public
+npm publish --workspace @camstack/addon-example-service-integration --access public
+npm publish --workspace @camstack/addon-example-device-export --access public
 npm publish --workspace @camstack/addon-example-bundle --access public
 ```
 
@@ -97,5 +105,5 @@ matches. Deploy from a package directory:
 npm run deploy -w @camstack/addon-hello-notifier
 ```
 
-These addons are examples. `example-exporter` becomes a real log
-destination if you install the bundle on a hub.
+These addons are examples. The bundle's `example-exporter` becomes a real log
+destination if you install it on a hub.
