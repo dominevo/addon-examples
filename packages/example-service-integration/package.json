@@ -1,0 +1,79 @@
+{
+  "name": "@camstack/addon-example-service-integration",
+  "version": "0.1.0",
+  "description": "Services example: a typed connection to a fake webhook, with a keychain secret, a test and a log-destination it provides.",
+  "keywords": [
+    "camstack",
+    "addon",
+    "camstack-addon",
+    "log-destination",
+    "integration-instances"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "camstack": {
+    "displayName": "Example Service Integration",
+    "description": "Fans log lines out to webhook destinations, each a typed instance with a keychain token and a connection test.",
+    "addons": [
+      {
+        "id": "example-service-integration",
+        "name": "Example Service Integration",
+        "version": "0.1.0",
+        "description": "Fans log lines out to webhook destinations, each a typed instance with a keychain token and a connection test.",
+        "entry": "./dist/index.js",
+        "icon": "assets/icon.svg",
+        "color": "#4338ca",
+        "category": "messaging",
+        "instanceMode": "multiple",
+        "protected": false,
+        "execution": {
+          "placement": "hub-only"
+        },
+        "capabilities": [
+          {
+            "name": "log-destination",
+            "autoActivate": false,
+            "optional": false
+          },
+          {
+            "name": "integration-instances",
+            "autoActivate": false,
+            "optional": false
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "test": "vitest run",
+    "validate": "tsx ../../scripts/validate-manifests.ts",
+    "deploy": "camstack deploy ."
+  },
+  "peerDependencies": {
+    "@camstack/types": "*"
+  },
+  "devDependencies": {
+    "@camstack/types": "1.2.500",
+    "@trpc/client": "^11.16.0",
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.11",
+    "vitest": "^3.2.4"
+  }
+}
