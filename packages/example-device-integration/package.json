@@ -1,0 +1,91 @@
+{
+  "name": "@camstack/addon-example-device-integration",
+  "version": "0.1.0",
+  "description": "Devices example: a fake cloud account as a typed instance, discovery and adoption, a Gateway sibling, per-device settings and a removal hook.",
+  "keywords": [
+    "camstack",
+    "addon",
+    "camstack-addon",
+    "device-provider",
+    "device-adoption"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "camstack": {
+    "displayName": "Example Device Integration",
+    "description": "A simulated cloud account whose devices are discovered and adopted.",
+    "addons": [
+      {
+        "id": "example-device-integration",
+        "name": "Example Device Integration",
+        "version": "0.1.0",
+        "description": "Account integration over an in-memory cloud: one typed instance per account, adopted Gateway and Sensor devices, and a device-removal-hook.",
+        "entry": "./dist/index.js",
+        "icon": "assets/icon.svg",
+        "color": "#be123c",
+        "category": "providers",
+        "instanceMode": "multiple",
+        "protected": false,
+        "execution": {
+          "placement": "hub-only"
+        },
+        "capabilities": [
+          {
+            "name": "device-provider",
+            "autoActivate": false,
+            "optional": false
+          },
+          {
+            "name": "integration-instances",
+            "autoActivate": false,
+            "optional": false
+          },
+          {
+            "name": "device-adoption",
+            "autoActivate": false,
+            "optional": false
+          },
+          {
+            "name": "device-removal-hook",
+            "autoActivate": false,
+            "optional": false
+          }
+        ],
+        "mode": "account",
+        "supportsLocationImport": false
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "test": "vitest run",
+    "validate": "tsx ../../scripts/validate-manifests.ts",
+    "deploy": "camstack deploy ."
+  },
+  "peerDependencies": {
+    "@camstack/types": "*"
+  },
+  "devDependencies": {
+    "@camstack/types": "1.2.500",
+    "@trpc/client": "^11.16.0",
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.11",
+    "vitest": "^3.2.4"
+  }
+}
