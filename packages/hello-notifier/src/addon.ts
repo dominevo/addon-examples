@@ -1,37 +1,40 @@
 import {
   BaseAddon,
   type AddonInitResult,
-  type ConfigUISchema,
   createEvent,
   EventCategory,
+  integrationInstancesCapability,
   logDestinationCapability,
+  type RecordIntegrationInstances,
 } from '@camstack/types'
-import { HELLO_NOTIFIER_ADDON_ID, createHelloLogDestination } from './sink.js'
-import { HELLO_NOTIFIER_SETTINGS } from './settings.js'
-
-export interface HelloNotifierConfig {
-  readonly endpoint: string
-  readonly token: string
-}
+import {
+  buildHelloInstances,
+  type HelloDestinationBody,
+  helloRecordKinds,
+} from './instances.js'
+import { HELLO_NOTIFIER_ADDON_ID, createHelloLogDestination, type HelloTarget } from './sink.js'
 
 /**
- * One addon, one capability. Registration matches addon-notifiers:
- * `BaseAddon`, `super({})` defaults, and a `providers` array whose
- * `capability` is the definition object.
+ * One addon, one capability, plus the instances it is configured through. There are no
+ * addon-level settings: every destination is a record the operator adds from the
+ * Connectivity page. Registration matches addon-notifiers: `BaseAddon`, `super({})`, and a
+ * `providers` array whose `capability` is the definition object.
  */
-export class HelloNotifierAddon extends BaseAddon<HelloNotifierConfig> {
-  constructor() {
-    super({ endpoint: '', token: '' })
-  }
+export class HelloNotifierAddon extends BaseAddon<Record<string, never>> {
+  private instances: RecordIntegrationInstances<HelloDestinationBody> | null = null
 
-  protected globalSettingsSchema(): ConfigUISchema {
-    return HELLO_NOTIFIER_SETTINGS
+  constructor() {
+    super({})
   }
 
   protected async onInitialize(): Promise<AddonInitResult> {
+    const records = this.ctx.records
+    if (records === undefined) throw new Error('hello-notifier: ctx.records is required')
+    await records.declare(helloRecordKinds)
+    const instances = buildHelloInstances(records)
+    this.instances = instances
     const provider = createHelloLogDestination({
-      endpoint: this.config.endpoint,
-      tokenConfigured: this.config.token !== '',
+      targets: () => this.enabledTargets(),
       logger: this.ctx.logger.child('log-destination'),
     })
     this.ctx.eventBus.emit(
@@ -41,12 +44,25 @@ export class HelloNotifierAddon extends BaseAddon<HelloNotifierConfig> {
         { providerId: HELLO_NOTIFIER_ADDON_ID, type: 'log-destination' },
       ),
     )
-    this.ctx.logger.info('hello-notifier ready', {
-      meta: { endpoint: this.config.endpoint, tokenConfigured: this.config.token !== '' },
-    })
+    this.ctx.logger.info('hello-notifier ready')
     return {
-      providers: [{ capability: logDestinationCapability, provider }],
+      providers: [
+        { capability: logDestinationCapability, provider },
+        { capability: integrationInstancesCapability, provider: instances.toProvider() },
+      ],
     }
+  }
+
+  private async enabledTargets(): Promise<readonly HelloTarget[]> {
+    if (this.instances === null) return []
+    const resolved = await this.instances.listResolved()
+    return resolved
+      .filter((item) => item.enabled && (item.body.endpoint ?? '') !== '')
+      .map((item) => ({
+        id: item.id,
+        endpoint: item.body.endpoint ?? '',
+        tokenConfigured: (item.body.token ?? '') !== '',
+      }))
   }
 }
 

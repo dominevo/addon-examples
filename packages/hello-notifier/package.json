@@ -1,7 +1,7 @@
 {
   "name": "@camstack/addon-hello-notifier",
   "version": "0.1.0",
-  "description": "Single-addon example: a log-destination provider with a keychain password setting.",
+  "description": "Single-addon example: a log-destination provider configured through typed instance records, with a keychain password.",
   "keywords": [
     "camstack",
     "addon",
@@ -32,12 +32,12 @@
         "id": "hello-notifier",
         "name": "Hello Notifier",
         "version": "0.1.0",
-        "description": "Accepts log lines and keeps a keychain token on its settings form.",
+        "description": "Accepts log lines for each destination instance; the token is a keychain secret on the instance form.",
         "entry": "./dist/index.js",
         "icon": "assets/icon.svg",
         "color": "#0f766e",
         "category": "messaging",
-        "instanceMode": "unique",
+        "instanceMode": "multiple",
         "protected": false,
         "execution": {
           "placement": "hub-only"
@@ -47,12 +47,13 @@
             "name": "log-destination",
             "autoActivate": false,
             "optional": false
+          },
+          {
+            "name": "integration-instances",
+            "autoActivate": false,
+            "optional": false
           }
-        ],
-        "defaultConfig": {
-          "endpoint": "",
-          "token": ""
-        }
+        ]
       }
     ]
   },

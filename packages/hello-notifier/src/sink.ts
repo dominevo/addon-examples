@@ -5,9 +5,16 @@ const MEMORY_LIMIT = 50
 
 export type HelloLogDestination = InferProvider<typeof logDestinationCapability>
 
-export interface HelloLogDeps {
+/** What the sink needs of one enabled destination. The token string never leaves the record. */
+export interface HelloTarget {
+  readonly id: string
   readonly endpoint: string
   readonly tokenConfigured: boolean
+}
+
+export interface HelloLogDeps {
+  /** The enabled, configured destinations, read per line so an edit applies on the next one. */
+  readonly targets: () => Promise<readonly HelloTarget[]>
   readonly logger: IScopedLogger
 }
 
@@ -39,20 +46,31 @@ function remember(lines: readonly AcceptedLine[], line: AcceptedLine): readonly 
  */
 export function createHelloLogDestination(deps: HelloLogDeps): HelloLogDestination {
   let lines: readonly AcceptedLine[] = []
-  let warned = false
+  const warnedTokenless = new Set<string>()
+  let warnedNoTarget = false
   return {
     write: async (entry) => {
       const deviceId = numericDeviceId(entry.tags)
       const tags = deviceId !== undefined ? { deviceId } : undefined
       lines = remember(lines, { level: entry.level, message: entry.message })
-      if (!deps.tokenConfigured && !warned) {
-        warned = true
-        deps.logger.warn('delivery token is not set; lines stay in memory', { tags })
+      const targets = await deps.targets()
+      if (targets.length === 0 && !warnedNoTarget) {
+        warnedNoTarget = true
+        deps.logger.warn('no destination is enabled; lines stay in memory', { tags })
       }
-      deps.logger.info('accepted log line', {
-        tags,
-        meta: { message: entry.message, endpoint: deps.endpoint },
-      })
+      for (const target of targets) {
+        if (!target.tokenConfigured && !warnedTokenless.has(target.id)) {
+          warnedTokenless.add(target.id)
+          deps.logger.warn('delivery token is not set; lines stay in memory', {
+            tags,
+            meta: { destinationId: target.id },
+          })
+        }
+        deps.logger.info('accepted log line', {
+          tags,
+          meta: { message: entry.message, endpoint: target.endpoint, destinationId: target.id },
+        })
+      }
     },
     describeRead: async () => ({
       readable: false,

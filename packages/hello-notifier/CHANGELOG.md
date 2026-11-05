@@ -13,4 +13,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Settings moved from the addon form to instance records (`RecordIntegrationInstances`, `destinations` kind); the manifest is `instanceMode: multiple` and declares `integration-instances`.
 - Built and tested against `@camstack/types` 1.2.500.
