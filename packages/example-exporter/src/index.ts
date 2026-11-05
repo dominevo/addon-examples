@@ -1,0 +1,6 @@
+export { default, ExampleDeviceExportAddon } from './addon.js'
+export { EXAMPLE_EXPORT_ADDON_ID } from './ids.js'
+export { buildTargetForm, nextTargetId } from './instances.js'
+export { exporterActions, type ExporterActions } from './custom-actions.js'
+export { exportDataKinds, exposureRowId, targetKind } from './records.js'
+export { FakeBroker } from './fake-broker.js'

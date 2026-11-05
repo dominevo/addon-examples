@@ -1,0 +1,79 @@
+{
+  "name": "@camstack/addon-example-device-export",
+  "version": "0.1.0",
+  "description": "Exporter example: a device-export provider with one target per instance, per-instance exposure, an instance-form action button and a state record.",
+  "keywords": [
+    "camstack",
+    "addon",
+    "camstack-addon",
+    "device-export",
+    "integration-instances"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "camstack": {
+    "displayName": "Example Device Export",
+    "description": "Publishes the devices an operator picks to named export targets; each target is a typed instance with its own exposure list.",
+    "addons": [
+      {
+        "id": "example-device-export",
+        "name": "Example Device Export",
+        "version": "0.1.0",
+        "description": "Publishes the devices an operator picks to named export targets; each target is a typed instance with its own exposure list.",
+        "entry": "./dist/index.js",
+        "icon": "assets/icon.svg",
+        "color": "#4338ca",
+        "category": "exports",
+        "instanceMode": "multiple",
+        "protected": false,
+        "execution": {
+          "placement": "hub-only"
+        },
+        "capabilities": [
+          {
+            "name": "device-export",
+            "autoActivate": false,
+            "optional": false
+          },
+          {
+            "name": "integration-instances",
+            "autoActivate": false,
+            "optional": false
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "test": "vitest run",
+    "validate": "tsx ../../scripts/validate-manifests.ts",
+    "deploy": "camstack deploy ."
+  },
+  "peerDependencies": {
+    "@camstack/types": "*"
+  },
+  "devDependencies": {
+    "@camstack/types": "1.2.500",
+    "@trpc/client": "^11.16.0",
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.11",
+    "vitest": "^3.2.4"
+  }
+}
