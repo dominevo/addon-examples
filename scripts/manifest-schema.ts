@@ -2,7 +2,7 @@
  * Strict checker for `package.json` `camstack`.
  *
  * The platform's source of truth is the TypeScript interfaces in
- * `@camstack/types` (`AddonDeclaration`, `AddonExecution`,
+ * `@dominevo/types` (`AddonDeclaration`, `AddonExecution`,
  * `AddonPackageManifest`). No Zod schema for that block is exported, so
  * this file lists the same keys and rejects anything else. Line numbers
  * below point at camstack-server `packages/types/src/interfaces/addon.ts`

@@ -4,7 +4,7 @@ import {
   createEvent,
   deviceProviderCapability,
   EventCategory,
-} from '@camstack/types'
+} from '@dominevo/types'
 import { EXAMPLE_DEVICES_ADDON_ID } from './catalog.js'
 import { createExampleDeviceProvider } from './provider.js'
 

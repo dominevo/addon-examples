@@ -1,4 +1,4 @@
-import { BaseAddon, EventCategory, type SystemEvent } from '@camstack/types'
+import { BaseAddon, EventCategory, type SystemEvent } from '@dominevo/types'
 
 export const EXAMPLE_LISTENER_ADDON_ID = 'example-listener'
 

@@ -1,4 +1,4 @@
-# @camstack/addon-example-bundle
+# @dominevo/addon-example-bundle
 
 One npm package, three addons. The package is the install unit
 (`AddonPackageManifest`, `packages/types/src/interfaces/addon.ts:1375-1454`).
@@ -66,7 +66,7 @@ Declared only from a measurement, so this package does not set them:
 
 The runner takes the maximum of each number across the group.
 
-`isolate` (`addon.ts:1586-1606`) is only for a `@camstack/system` builtin
+`isolate` (`addon.ts:1586-1606`) is only for a `@dominevo/system` builtin
 that must leave the hub process. On any other package it is ignored.
 These addons do not set it.
 
@@ -139,7 +139,7 @@ Present or intentionally absent:
 
 ## Tests
 
-`@camstack/types` does not export a fake `AddonContext` (the one in the
+`@dominevo/types` does not export a fake `AddonContext` (the one in the
 server repo is under `src/addon/__tests__/`). Specs use
 `test/fake-addon-context.ts` at the repo root. `npm test` runs vitest.
 `npm run validate` checks this manifest.

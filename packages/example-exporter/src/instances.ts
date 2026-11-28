@@ -3,11 +3,11 @@ import {
   type IntegrationInstanceStatus,
   RecordIntegrationInstances,
   type RecordsAccess,
-} from '@camstack/types'
+} from '@dominevo/types'
 import { EXAMPLE_EXPORT_ADDON_ID } from './ids.js'
 import { type TargetBody, targetKind } from './records.js'
 
-/** What happened to an instance when `onChanged` runs (`@camstack/types` does not export the union). */
+/** What happened to an instance when `onChanged` runs (`@dominevo/types` does not export the union). */
 export type InstanceChange = 'created' | 'updated' | 'enabled' | 'deleted'
 
 /** The next free `exp_NNN` id, given the ids that exist. */

@@ -1,4 +1,4 @@
-# CamStack addon examples
+# Dominevo addon examples
 
 Five packages that show how an addon is built, tested, and published. Integrations
 have no addon-level settings: each connection is an instance record that the operator
@@ -25,15 +25,15 @@ npm test
 npm run validate
 ```
 
-`validate` checks `camstack.addons[]` against the keys in `@camstack/types`
+`validate` checks `camstack.addons[]` against the keys in `@dominevo/types`
 and checks each capability name against `KNOWN_CAP_NAMES`. It is the
-standalone equivalent of `camstack develop validate`. That CLI reads a
+standalone equivalent of `dominevo develop validate`. That CLI reads a
 camstack-server checkout; this script does not.
 
 ## package.json
 
 Both packages are ESM (`"type": "module"`). Names follow
-`@camstack/addon-<name>`. Keywords include `camstack`, `addon`, and
+`@dominevo/addon-<name>`. Keywords include `camstack`, `addon`, and
 `camstack-addon` so a hub search can see them.
 
 | Field | Role |
@@ -41,28 +41,28 @@ Both packages are ESM (`"type": "module"`). Names follow
 | `main` / `exports` | Point at `dist/`. The hub loads each addon's `camstack.addons[].entry`, not the package barrel. |
 | `files` | What `npm publish` ships: `dist`, `README.md`, `CHANGELOG.md`, plus `assets` and `python` when those exist. The hub shows the README and changelog before install. |
 | `engines` | `node >= 22`. |
-| `peerDependencies` | `@camstack/types` — the hub already has it. This build leaves `@camstack/types` external. |
-| `devDependencies` | The compiler, vite, vitest, and a pinned `@camstack/types` so `npm test` typechecks. |
+| `peerDependencies` | `@dominevo/types` — the hub already has it. This build leaves `@dominevo/types` external. |
+| `devDependencies` | The compiler, vite, vitest, and a pinned `@dominevo/types` so `npm test` typechecks. |
 | `camstack` | The manifest. See the bundle README for every key. |
 | `scripts.build` | `tsc --noEmit` then `vite build`. |
 | `scripts.test` | `vitest run`. |
 | `scripts.validate` | The manifest check. |
-| `scripts.deploy` | `camstack deploy .` against a dev hub. The `camstack` CLI is installed on the operator machine; it is not a dependency of these packages. |
+| `scripts.deploy` | `dominevo deploy .` against a dev hub. The `camstack` CLI is installed on the operator machine; it is not a dependency of these packages. |
 
 ### What the hub provides, and what a bundle may inline
 
 From `tools/build/vite-lib.preset.ts` in camstack-server:
 
-* Always host-resolved: `@camstack/system` (and subpaths), `@camstack/ui-library`, `@camstack/shm-ring`, and `@camstack/types/*` subpaths such as `@camstack/types/node`.
-* `framework` builds also leave `@camstack/types`, `@camstack/sdk`, `zod`, and `@trpc/server` / `@trpc/client` external. These examples do that, and declare `@camstack/types` as a peer.
-* `self-contained` builds (the mode current addons in that repo pass) inline `@camstack/types`, `zod`, and `@camstack/sdk`. They still peer or externalise `@camstack/system` and `@camstack/ui-library`. Add those peers when your source imports them.
+* Always host-resolved: `@dominevo/system` (and subpaths), `@dominevo/ui-library`, `@dominevo/shm-ring`, and `@dominevo/types/*` subpaths such as `@dominevo/types/node`.
+* `framework` builds also leave `@dominevo/types`, `@dominevo/sdk`, `zod`, and `@trpc/server` / `@trpc/client` external. These examples do that, and declare `@dominevo/types` as a peer.
+* `self-contained` builds (the mode current addons in that repo pass) inline `@dominevo/types`, `zod`, and `@dominevo/sdk`. They still peer or externalise `@dominevo/system` and `@dominevo/ui-library`. Add those peers when your source imports them.
 
 Do not put secrets in `dependencies`, scripts, or the manifest. A `password` settings field is stored by the keychain.
 
 ## Changelog
 
 Each package keeps a `CHANGELOG.md` in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-format, the same as the CamStack server packages. Write one line per
+format, the same as the Dominevo server packages. Write one line per
 operator-visible change under `## [Unreleased]`, in a `### Added`,
 `### Changed`, `### Fixed` or `### Removed` section. At release, move those
 lines under the new version heading (`## [0.2.0] - YYYY-MM-DD`) and leave
@@ -78,31 +78,31 @@ hub is running.
 ```bash
 npm run build
 npm run test
-npm publish --workspace @camstack/addon-hello-notifier --access public
-npm publish --workspace @camstack/addon-example-device-integration --access public
-npm publish --workspace @camstack/addon-example-service-integration --access public
-npm publish --workspace @camstack/addon-example-device-export --access public
-npm publish --workspace @camstack/addon-example-bundle --access public
+npm publish --workspace @dominevo/addon-hello-notifier --access public
+npm publish --workspace @dominevo/addon-example-device-integration --access public
+npm publish --workspace @dominevo/addon-example-service-integration --access public
+npm publish --workspace @dominevo/addon-example-device-export --access public
+npm publish --workspace @dominevo/addon-example-bundle --access public
 ```
 
 The first publish of a version moves `latest`. To point `latest` at a
 version that is already in the registry:
 
 ```bash
-npm dist-tag add @camstack/addon-hello-notifier@0.1.0 latest
+npm dist-tag add @dominevo/addon-hello-notifier@0.1.0 latest
 ```
 
 `.github/workflows/publish.yml` is off until `NPM_TOKEN` is wired.
 
 ## Install on a hub
 
-After publish, the Addons page (or `camstack deploy` from a checkout of
+After publish, the Addons page (or `dominevo deploy` from a checkout of
 this repo) installs the package into the hub's addons directory. The hub
 then starts one runner per addon, or one shared runner when `execution.group`
 matches. Deploy from a package directory:
 
 ```bash
-npm run deploy -w @camstack/addon-hello-notifier
+npm run deploy -w @dominevo/addon-hello-notifier
 ```
 
 These addons are examples. The bundle's `example-exporter` becomes a real log

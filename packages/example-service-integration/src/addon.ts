@@ -9,7 +9,7 @@ import {
   type IntegrationInstanceStatus,
   logDestinationCapability,
   type RecordIntegrationInstances,
-} from '@camstack/types'
+} from '@dominevo/types'
 import { FakeWebhookDestination } from './fake-webhook.js'
 import {
   buildWebhookInstances,

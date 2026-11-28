@@ -1,4 +1,4 @@
-import { DeviceType, type deviceProviderCapability, type InferProvider } from '@camstack/types'
+import { DeviceType, type deviceProviderCapability, type InferProvider } from '@dominevo/types'
 import {
   type ExampleDevice,
   nextDeviceId,

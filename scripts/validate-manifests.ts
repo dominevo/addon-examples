@@ -1,16 +1,16 @@
 /**
  * Manifest check for this repo — the standalone stand-in for
- * `camstack develop validate` / MCP `validate_addon`.
+ * `dominevo develop validate` / MCP `validate_addon`.
  *
  * Those tools read the camstack-server workspace catalogue. Here the
  * capability names are checked against `KNOWN_CAP_NAMES` from
- * `@camstack/types`, and every manifest key is checked by
+ * `@dominevo/types`, and every manifest key is checked by
  * `camstackPackageSchema`.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { KNOWN_CAP_NAMES } from '@camstack/types'
+import { KNOWN_CAP_NAMES } from '@dominevo/types'
 import { camstackPackageSchema } from './manifest-schema.js'
 
 export interface ManifestFinding {

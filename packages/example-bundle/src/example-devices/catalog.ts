@@ -1,4 +1,4 @@
-import { DeviceType } from '@camstack/types'
+import { DeviceType } from '@dominevo/types'
 
 export const EXAMPLE_DEVICES_ADDON_ID = 'example-devices'
 

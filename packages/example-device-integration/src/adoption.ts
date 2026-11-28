@@ -5,7 +5,7 @@ import {
   errMsg,
   type IDeviceAdoptionProvider,
   type IScopedLogger,
-} from '@camstack/types'
+} from '@dominevo/types'
 import type { CloudDevice } from './fake-cloud.js'
 
 export interface AdoptionDeps {

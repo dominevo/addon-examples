@@ -1,5 +1,5 @@
 {
-  "name": "@camstack/addon-hello-notifier",
+  "name": "@dominevo/addon-hello-notifier",
   "version": "0.1.0",
   "description": "Single-addon example: a log-destination provider configured through typed instance records, with a keychain password.",
   "keywords": [
@@ -61,13 +61,13 @@
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "test": "vitest run",
     "validate": "tsx ../../scripts/validate-manifests.ts",
-    "deploy": "camstack deploy ."
+    "deploy": "dominevo deploy ."
   },
   "peerDependencies": {
-    "@camstack/types": "*"
+    "@dominevo/types": "*"
   },
   "devDependencies": {
-    "@camstack/types": "1.2.500",
+    "@dominevo/types": "^0.1.0",
     "@trpc/client": "^11.16.0",
     "@types/node": "^24.10.1",
     "tsx": "^4.20.6",

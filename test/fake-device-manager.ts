@@ -11,8 +11,8 @@ import type {
   IDevice,
   IDeviceRuntimeState,
   InitialDeviceMeta,
-} from '@camstack/types'
-import { DeviceType } from '@camstack/types'
+} from '@dominevo/types'
+import { DeviceType } from '@dominevo/types'
 
 export interface CreatedDevice {
   readonly id: number

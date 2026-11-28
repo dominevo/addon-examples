@@ -1,4 +1,4 @@
-import { defineRecordKinds } from '@camstack/types'
+import { defineRecordKinds } from '@dominevo/types'
 import { z } from 'zod'
 
 export const ReadingBodySchema = z.object({

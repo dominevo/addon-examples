@@ -1,5 +1,5 @@
 {
-  "name": "@camstack/addon-example-device-integration",
+  "name": "@dominevo/addon-example-device-integration",
   "version": "0.1.0",
   "description": "Devices example: a fake cloud account as a typed instance, discovery and adoption, a Gateway sibling, per-device settings and a removal hook.",
   "keywords": [
@@ -74,13 +74,13 @@
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "test": "vitest run",
     "validate": "tsx ../../scripts/validate-manifests.ts",
-    "deploy": "camstack deploy ."
+    "deploy": "dominevo deploy ."
   },
   "peerDependencies": {
-    "@camstack/types": "*"
+    "@dominevo/types": "*"
   },
   "devDependencies": {
-    "@camstack/types": "1.2.500",
+    "@dominevo/types": "^0.1.0",
     "@trpc/client": "^11.16.0",
     "@types/node": "^24.10.1",
     "tsx": "^4.20.6",

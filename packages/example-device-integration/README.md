@@ -1,4 +1,4 @@
-# @camstack/addon-example-device-integration
+# @dominevo/addon-example-device-integration
 
 An integration that brings **devices**: `role: 'devices'`, `mode: 'account'`. Each instance is
 one account on a simulated cloud (`FakeCloud`, in memory, no network). The operator adds an

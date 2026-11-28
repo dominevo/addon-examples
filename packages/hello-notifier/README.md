@@ -1,4 +1,4 @@
-# @camstack/addon-hello-notifier
+# @dominevo/addon-hello-notifier
 
 One npm package, one addon (`hello-notifier`). It provides `log-destination`,
 the smallest output capability: `write` is the only required method.
@@ -17,7 +17,7 @@ marker and deleting the row deletes the secret. The sink receives only
 next line, because the sink reads the instances per write.
 
 `execution.group` is omitted. The runner id is the addon id
-(`resolveRunnerId` in `@camstack/types`, addon.ts:1669-1674).
+(`resolveRunnerId` in `@dominevo/types`, addon.ts:1669-1674).
 
 See the bundle package README for every other manifest key.
 

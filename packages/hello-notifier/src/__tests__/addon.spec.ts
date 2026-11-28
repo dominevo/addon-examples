@@ -1,4 +1,4 @@
-import { EventCategory, makeInMemoryRecords } from '@camstack/types'
+import { EventCategory, makeInMemoryRecords } from '@dominevo/types'
 import { describe, expect, it } from 'vitest'
 import { createFakeAddonContext } from '../../../../test/fake-addon-context.js'
 import { HelloNotifierAddon } from '../addon.js'

@@ -7,11 +7,11 @@ import {
   RecordIntegrationInstances,
   type RecordsAccess,
   REDACTED_SECRET,
-} from '@camstack/types'
+} from '@dominevo/types'
 import { z } from 'zod'
 import { FAKE_WEBHOOK_HOST, type FakeWebhookDestination } from './fake-webhook.js'
 
-/** What happened to an instance when `onChanged` runs (`@camstack/types` does not export the union). */
+/** What happened to an instance when `onChanged` runs (`@dominevo/types` does not export the union). */
 export type InstanceChange = 'created' | 'updated' | 'enabled' | 'deleted'
 
 export const WEBHOOK_LEVELS = ['debug', 'info', 'warn', 'error'] as const

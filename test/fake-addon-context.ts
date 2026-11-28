@@ -1,7 +1,7 @@
 /**
  * Typed AddonContext for example specs.
  *
- * `@camstack/types` keeps an equivalent helper under
+ * `@dominevo/types` keeps an equivalent helper under
  * `src/addon/__tests__/fake-addon-context.ts` and does not export it.
  * Members a spec does not use throw, so a path that reaches an unwired
  * service fails by name.
@@ -14,7 +14,7 @@ import type {
   IEventBus,
   RecordsAccess,
   SystemEvent,
-} from '@camstack/types'
+} from '@dominevo/types'
 
 const require = createRequire(import.meta.url)
 
@@ -55,7 +55,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * Load the CJS tRPC client. `@camstack/types` types `AddonApi` against that
+ * Load the CJS tRPC client. `@dominevo/types` types `AddonApi` against that
  * build; an ESM import of `@trpc/client` is a different unique symbol and
  * does not assign.
  */

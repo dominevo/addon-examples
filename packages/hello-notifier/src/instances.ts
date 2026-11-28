@@ -4,7 +4,7 @@ import {
   entryBody,
   type RecordsAccess,
   RecordIntegrationInstances,
-} from '@camstack/types'
+} from '@dominevo/types'
 import { z } from 'zod'
 
 /**

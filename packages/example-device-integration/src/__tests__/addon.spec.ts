@@ -2,7 +2,7 @@ import {
   type DeviceRemovedInput,
   makeInMemoryRecords,
   reconcileRemovedDevices,
-} from '@camstack/types'
+} from '@dominevo/types'
 import { describe, expect, it } from 'vitest'
 import { createFakeAddonContext } from '../../../../test/fake-addon-context.js'
 import { createFakeDeviceManager } from '../../../../test/fake-device-manager.js'

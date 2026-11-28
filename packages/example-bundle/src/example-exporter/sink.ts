@@ -1,4 +1,4 @@
-import type { InferProvider, IScopedLogger, logDestinationCapability } from '@camstack/types'
+import type { InferProvider, IScopedLogger, logDestinationCapability } from '@dominevo/types'
 
 export const EXAMPLE_EXPORTER_ADDON_ID = 'example-exporter'
 const MEMORY_LIMIT = 50

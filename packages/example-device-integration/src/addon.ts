@@ -17,7 +17,7 @@ import {
   integrationInstancesCapability,
   type IntegrationInstanceStatus,
   type RecordIntegrationInstances,
-} from '@camstack/types'
+} from '@dominevo/types'
 import { buildAdoptionProvider } from './adoption.js'
 import {
   ExampleGatewayDevice,

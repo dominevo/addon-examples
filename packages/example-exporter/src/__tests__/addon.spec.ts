@@ -1,4 +1,4 @@
-import { makeInMemoryRecords } from '@camstack/types'
+import { makeInMemoryRecords } from '@dominevo/types'
 import { describe, expect, it } from 'vitest'
 import { createFakeAddonContext } from '../../../../test/fake-addon-context.js'
 import { ExampleDeviceExportAddon } from '../addon.js'

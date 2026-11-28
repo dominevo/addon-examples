@@ -6,7 +6,7 @@ import {
   integrationInstancesCapability,
   logDestinationCapability,
   type RecordIntegrationInstances,
-} from '@camstack/types'
+} from '@dominevo/types'
 import {
   buildHelloInstances,
   type HelloDestinationBody,

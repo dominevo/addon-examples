@@ -7,11 +7,11 @@ import { ENTRY_SOURCES } from './src/entries.ts'
  * build in camstack-server would inline instead.
  */
 const HOST_EXTERNALS: ReadonlyArray<RegExp> = [
-  /^@camstack\/types(\/.*)?$/,
-  /^@camstack\/system(\/.*)?$/,
-  /^@camstack\/sdk(\/.*)?$/,
-  /^@camstack\/ui-library(\/.*)?$/,
-  /^@camstack\/shm-ring(\/.*)?$/,
+  /^@dominevo\/types(\/.*)?$/,
+  /^@dominevo\/system(\/.*)?$/,
+  /^@dominevo\/sdk(\/.*)?$/,
+  /^@dominevo\/ui-library(\/.*)?$/,
+  /^@dominevo\/shm-ring(\/.*)?$/,
   /^zod(\/.*)?$/,
   /^@trpc\/server(\/.*)?$/,
   /^@trpc\/client(\/.*)?$/,

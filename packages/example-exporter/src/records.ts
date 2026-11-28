@@ -1,4 +1,4 @@
-import { defineEntryKind, defineRecordKinds, entryBody } from '@camstack/types'
+import { defineEntryKind, defineRecordKinds, entryBody } from '@dominevo/types'
 import { z } from 'zod'
 
 /**

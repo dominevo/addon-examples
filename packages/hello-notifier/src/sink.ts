@@ -1,4 +1,4 @@
-import type { InferProvider, IScopedLogger, logDestinationCapability } from '@camstack/types'
+import type { InferProvider, IScopedLogger, logDestinationCapability } from '@dominevo/types'
 
 export const HELLO_NOTIFIER_ADDON_ID = 'hello-notifier'
 const MEMORY_LIMIT = 50

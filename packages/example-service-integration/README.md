@@ -1,4 +1,4 @@
-# @camstack/addon-example-service-integration
+# @dominevo/addon-example-service-integration
 
 An integration that brings **no devices**: `role: 'services'`. Each instance is a
 typed connection to a webhook destination, and the addon provides `log-destination`

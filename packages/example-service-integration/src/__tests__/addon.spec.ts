@@ -1,4 +1,4 @@
-import { makeInMemoryRecords, REDACTED_SECRET } from '@camstack/types'
+import { makeInMemoryRecords, REDACTED_SECRET } from '@dominevo/types'
 import { describe, expect, it } from 'vitest'
 import { createFakeAddonContext } from '../../../../test/fake-addon-context.js'
 import { ExampleServiceIntegrationAddon } from '../addon.js'

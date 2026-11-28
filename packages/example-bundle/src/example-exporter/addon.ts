@@ -1,4 +1,4 @@
-import { BaseAddon, type AddonInitResult, logDestinationCapability } from '@camstack/types'
+import { BaseAddon, type AddonInitResult, logDestinationCapability } from '@dominevo/types'
 import { createExampleExportSink } from './sink.js'
 
 /** Log sink that shares the `example-observers` runner with the listener. */

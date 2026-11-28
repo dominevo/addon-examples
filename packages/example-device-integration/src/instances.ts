@@ -7,11 +7,11 @@ import {
   RecordIntegrationInstances,
   type RecordsAccess,
   REDACTED_SECRET,
-} from '@camstack/types'
+} from '@dominevo/types'
 import { z } from 'zod'
 import { CLOUD_REGIONS, type CloudRegion, type FakeCloud } from './fake-cloud.js'
 
-/** What happened to an instance when `onChanged` runs (`@camstack/types` does not export the union). */
+/** What happened to an instance when `onChanged` runs (`@dominevo/types` does not export the union). */
 export type InstanceChange = 'created' | 'updated' | 'enabled' | 'deleted'
 
 /**

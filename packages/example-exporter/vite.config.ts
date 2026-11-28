@@ -5,23 +5,23 @@ import { ENTRY_SOURCES } from './src/entries.ts'
  * Host packages stay outside the bundle.
  *
  * camstack-server `tools/build/vite-lib.preset.ts` has two modes.
- * `framework` externalises `@camstack/types`, `@camstack/system`,
- * `@camstack/sdk`, `@camstack/ui-library`, `zod`, and `@trpc/*`.
+ * `framework` externalises `@dominevo/types`, `@dominevo/system`,
+ * `@dominevo/sdk`, `@dominevo/ui-library`, `zod`, and `@trpc/*`.
  * `self-contained` (what current addons in that repo pass) inlines
- * `@camstack/types`, `zod`, and `@camstack/sdk`, and still externalises
- * `@camstack/system` and `@camstack/ui-library` because they own native
- * code or the React singleton. `@camstack/shm-ring` and every
- * `@camstack/types/*` subpath stay host-resolved in both modes.
+ * `@dominevo/types`, `zod`, and `@dominevo/sdk`, and still externalises
+ * `@dominevo/system` and `@dominevo/ui-library` because they own native
+ * code or the React singleton. `@dominevo/shm-ring` and every
+ * `@dominevo/types/*` subpath stay host-resolved in both modes.
  *
  * This example uses the framework list so the published file imports
- * `@camstack/types` from the hub instead of inlining it.
+ * `@dominevo/types` from the hub instead of inlining it.
  */
 const HOST_EXTERNALS: ReadonlyArray<RegExp> = [
-  /^@camstack\/types(\/.*)?$/,
-  /^@camstack\/system(\/.*)?$/,
-  /^@camstack\/sdk(\/.*)?$/,
-  /^@camstack\/ui-library(\/.*)?$/,
-  /^@camstack\/shm-ring(\/.*)?$/,
+  /^@dominevo\/types(\/.*)?$/,
+  /^@dominevo\/system(\/.*)?$/,
+  /^@dominevo\/sdk(\/.*)?$/,
+  /^@dominevo\/ui-library(\/.*)?$/,
+  /^@dominevo\/shm-ring(\/.*)?$/,
   /^zod(\/.*)?$/,
   /^@trpc\/server(\/.*)?$/,
   /^@trpc\/client(\/.*)?$/,

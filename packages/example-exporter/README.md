@@ -1,4 +1,4 @@
-# @camstack/addon-example-device-export
+# @dominevo/addon-example-device-export
 
 An **exporter**: `device-export` plus `integration-instances`, `instanceMode: 'multiple'`.
 Each instance is a named export target (`exp_001`, `exp_002`, ...) with its own exposure list.

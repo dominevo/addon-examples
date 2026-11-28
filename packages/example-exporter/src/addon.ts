@@ -10,7 +10,7 @@ import {
   integrationInstancesCapability,
   type RecordIntegrationInstances,
   type RecordsAccess,
-} from '@camstack/types'
+} from '@dominevo/types'
 import { exporterActions, type ExporterActions } from './custom-actions.js'
 import { FakeBroker } from './fake-broker.js'
 import { EXAMPLE_EXPORT_ADDON_ID } from './ids.js'
