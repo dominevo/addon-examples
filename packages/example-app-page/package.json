@@ -1,0 +1,102 @@
+{
+  "name": "@dominevo/addon-example-app-page",
+  "version": "0.1.0",
+  "description": "App-page example: a page and an app in the admin shell, with one backend route the page calls.",
+  "keywords": [
+    "dominevo",
+    "addon",
+    "dominevo-addon",
+    "app-page"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "dominevo": {
+    "displayName": "Example App Page",
+    "requires": {
+      "server": ">=0.1.30"
+    },
+    "addons": [
+      {
+        "id": "example-app-page",
+        "name": "Example App Page",
+        "description": "App-page example: a page and an app in the admin shell, with one backend route the page calls.",
+        "entry": "./dist/example-app-page.addon.js",
+        "execution": {
+          "placement": "hub-only"
+        },
+        "capabilities": [
+          {
+            "name": "addon-pages-source"
+          },
+          {
+            "name": "app-source"
+          }
+        ],
+        "pages": [
+          {
+            "id": "example-app-page",
+            "label": "Example App Page",
+            "icon": "layout-dashboard",
+            "path": "/addon/example-app-page",
+            "remoteName": "addon_example_app_page_page",
+            "bundle": "remoteEntry.js",
+            "section": "administration",
+            "utilitiesCss": "dist/page.utilities.css"
+          }
+        ]
+      }
+    ]
+  },
+  "files": [
+    "dist",
+    "i18n",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && vite build && vite build -c vite.page.config.ts && npm run build:css",
+    "build:server": "vite build",
+    "build:page": "vite build -c vite.page.config.ts",
+    "build:css": "tailwindcss -i src/page.utilities.css -o dist/page.utilities.css",
+    "dev:page": "vite -c vite.page.config.ts",
+    "test": "vitest run",
+    "validate": "tsx ../../scripts/validate-manifests.ts",
+    "deploy": "dominevo deploy ."
+  },
+  "peerDependencies": {
+    "@dominevo/types": ">=0.1.20",
+    "@dominevo/ui-library": ">=0.1.14",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@dominevo/types": "^0.1.20",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.11",
+    "vitest": "^3.0.0",
+    "@dominevo/ui-library": "^0.1.14",
+    "@module-federation/vite": "^1.16.9",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@tailwindcss/cli": "^4.2.0",
+    "tailwindcss": "^4.2.0",
+    "@types/node": "^24.10.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

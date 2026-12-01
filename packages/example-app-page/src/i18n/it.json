@@ -1,0 +1,13 @@
+{
+  "page": {
+    "title": "Example App Page",
+    "subtitle": "Una pagina e un'app servite da un addon, con una route di backend.",
+    "node": "Nodo",
+    "serverTime": "Ora del server",
+    "refresh": "Aggiorna",
+    "loading": "Caricamento…",
+    "ok": "Raggiungibile",
+    "errorTitle": "La route di backend non ha risposto",
+    "errorHint": "Controlla che l'addon sia in esecuzione sull'hub, poi aggiorna."
+  }
+}

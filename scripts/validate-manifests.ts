@@ -39,7 +39,8 @@ function packageNameOf(raw: unknown): string {
 
 function camstackOf(raw: unknown): unknown {
   if (typeof raw !== 'object' || raw === null) return undefined
-  return Reflect.get(raw, 'camstack')
+  // `dominevo` is the manifest key; `camstack` is the legacy spelling.
+  return Reflect.get(raw, 'dominevo') ?? Reflect.get(raw, 'camstack')
 }
 
 async function entrySources(pkgDir: string): Promise<Readonly<Record<string, string>> | null> {
@@ -118,7 +119,7 @@ export async function validatePackageDir(pkgDir: string): Promise<readonly Manif
   if (!parsed.success) {
     return parsed.error.issues.map((issue) => ({
       level: 'error' as const,
-      message: `${name}: ${issue.path.join('.') || 'camstack'}: ${issue.message}`,
+      message: `${name}: ${issue.path.join('.') || 'dominevo'}: ${issue.message}`,
     }))
   }
   if (!existsSync(join(pkgDir, 'vite.config.ts'))) {

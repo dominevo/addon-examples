@@ -1,6 +1,6 @@
 # Dominevo addon examples
 
-Five packages that show how an addon is built, tested, and published. Integrations
+Six packages that show how an addon is built, tested, and published. Integrations
 have no addon-level settings: each connection is an instance record that the operator
 adds on the Connectivity page.
 
@@ -10,6 +10,7 @@ adds on the Connectivity page.
 | [`packages/example-device-integration`](packages/example-device-integration) | A `devices` integration: typed account record with a secret, test, discovery to adoption, a Gateway as a sibling, `integrationId` on every device, per-device store, and per-device data cleaned by a `device-removal-hook`. |
 | [`packages/example-service-integration`](packages/example-service-integration) | A `services` integration: typed webhook connection with a keychain secret, test, and the `log-destination` it provides. |
 | [`packages/example-exporter`](packages/example-exporter) | A `device-export` addon with several targets: exposure keyed by instance id, an `addon-action-button` in the instance form, and a per-instance state record. |
+| [`packages/example-app-page`](packages/example-app-page) | An app page: a Module Federation page remote plus an `app-source` entry, a route the addon serves with `ctx.dataPlane.serve`, a utilities-only stylesheet (`utilitiesCss`), and an en + it i18n catalog. Library components and tokens only. |
 | [`packages/example-bundle`](packages/example-bundle) | One package, three addons. Placement, a shared runner group, capabilities, a pip requirements file, and the rest of the manifest keys. |
 
 The matching guide is the docs page `develop/addon-examples`.
@@ -25,7 +26,7 @@ npm test
 npm run validate
 ```
 
-`validate` checks `camstack.addons[]` against the keys in `@dominevo/types`
+`validate` checks the `dominevo` block (`addons[]`, `requires`; the legacy `camstack` key is still read) against the keys in `@dominevo/types`
 and checks each capability name against `KNOWN_CAP_NAMES`. It is the
 standalone equivalent of `dominevo develop validate`. That CLI reads a
 camstack-server checkout; this script does not.
@@ -38,7 +39,7 @@ Both packages are ESM (`"type": "module"`). Names follow
 
 | Field | Role |
 | --- | --- |
-| `main` / `exports` | Point at `dist/`. The hub loads each addon's `camstack.addons[].entry`, not the package barrel. |
+| `main` / `exports` | Point at `dist/`. The hub loads each addon's `dominevo.addons[].entry` (older examples: `camstack`), not the package barrel. |
 | `files` | What `npm publish` ships: `dist`, `README.md`, `CHANGELOG.md`, plus `assets` and `python` when those exist. The hub shows the README and changelog before install. |
 | `engines` | `node >= 22`. |
 | `peerDependencies` | `@dominevo/types` — the hub already has it. This build leaves `@dominevo/types` external. |
@@ -82,6 +83,7 @@ npm publish --workspace @dominevo/addon-hello-notifier --access public
 npm publish --workspace @dominevo/addon-example-device-integration --access public
 npm publish --workspace @dominevo/addon-example-service-integration --access public
 npm publish --workspace @dominevo/addon-example-device-export --access public
+npm publish --workspace @dominevo/addon-example-app-page --access public
 npm publish --workspace @dominevo/addon-example-bundle --access public
 ```
 

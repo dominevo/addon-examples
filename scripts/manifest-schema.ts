@@ -1,5 +1,6 @@
 /**
- * Strict checker for `package.json` `camstack`.
+ * Strict checker for the `dominevo` block of `package.json` (the legacy key
+ * `camstack` is still read, so the older examples keep validating).
  *
  * The platform's source of truth is the TypeScript interfaces in
  * `@dominevo/types` (`AddonDeclaration`, `AddonExecution`,
@@ -47,6 +48,7 @@ export const addonPageSchema = z
     bundle: z.string().min(1),
     section: z.string().optional(),
     sectionLabel: z.string().optional(),
+    utilitiesCss: z.string().min(1).optional(),
   })
   .strict()
 
@@ -160,6 +162,14 @@ export const camstackPackageSchema = z
     addons: z.array(addonDeclarationSchema).min(1),
     bundle: addonBundleSchema.optional(),
     nativeDependencies: z.record(z.string(), z.string()).optional(),
+    requires: z
+      .object({
+        server: z.string().min(1).optional(),
+        addons: z.record(z.string(), z.string()).optional(),
+        wrapper: z.record(z.string(), z.string()).optional(),
+      })
+      .strict()
+      .optional(),
   })
   .strict()
 

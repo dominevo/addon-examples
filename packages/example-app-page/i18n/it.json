@@ -1,0 +1,5 @@
+{
+  "manifest.example-app-page.name": "Example App Page",
+  "manifest.example-app-page.description": "App-page example: a page and an app in the admin shell, with one backend route the page calls.",
+  "apps.example-app-page": "Example App Page"
+}

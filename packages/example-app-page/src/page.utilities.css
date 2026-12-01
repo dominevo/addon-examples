@@ -1,0 +1,3 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/utilities.css" layer(utilities);
+@reference "@dominevo/ui-library/theme-reference.css";
