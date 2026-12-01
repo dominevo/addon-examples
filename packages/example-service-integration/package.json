@@ -29,7 +29,7 @@
     "displayName": "Example Service Integration",
     "description": "Fans log lines out to webhook destinations, each a typed instance with a keychain token and a connection test.",
     "requires": {
-      "server": ">=0.1.30"
+      "server": ">=0.1.31"
     },
     "addons": [
       {
@@ -68,10 +68,10 @@
     "deploy": "dominevo deploy ."
   },
   "peerDependencies": {
-    "@dominevo/types": ">=0.1.20"
+    "@dominevo/types": ">=0.1.21"
   },
   "devDependencies": {
-    "@dominevo/types": "^0.1.20",
+    "@dominevo/types": "^0.1.21",
     "@trpc/client": "^11.16.0",
     "@types/node": "^24.10.1",
     "tsx": "^4.20.6",

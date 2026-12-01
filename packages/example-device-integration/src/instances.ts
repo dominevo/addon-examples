@@ -1,10 +1,8 @@
+import { defineEntryKind, entryBody, RecordIntegrationInstances } from '@dominevo/types/addon'
 import {
   type ConfigUISchema,
-  defineEntryKind,
-  entryBody,
   type IntegrationInstanceStatus,
   type IntegrationTestConnectionResult,
-  RecordIntegrationInstances,
   type RecordsAccess,
   REDACTED_SECRET,
 } from '@dominevo/types'

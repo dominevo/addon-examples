@@ -1,5 +1,5 @@
-import { BaseAddon } from '@dominevo/types/addon'
-import { type AddonInitResult, logDestinationCapability } from '@dominevo/types'
+import { BaseAddon, logDestinationCapability } from '@dominevo/types/addon'
+import { type AddonInitResult } from '@dominevo/types'
 import { createExampleExportSink } from './sink.js'
 
 /** Log sink that shares the `example-observers` runner with the listener. */

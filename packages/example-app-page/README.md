@@ -10,7 +10,7 @@ backend route the page calls. It has no settings and no devices.
 | The route the page calls | `ctx.dataPlane.serve({ prefix: 'backend', access: 'authenticated' })`, handler in `src/info-route.ts`, reached at `/addon/example-app-page/backend/info` behind the hub login. `ctx.dataPlane.proxy` is the variant for a backend you run elsewhere |
 | Styles | Library components and theme tokens only (`PageShell`, `Card`, `Badge`, `Button`, `EmptyState`): no hex, no palette class. The page is outside the admin-ui Tailwind scan, so `npm run build:css` writes `dist/page.utilities.css` and the page declares it as `utilitiesCss` |
 | Strings | `src/i18n/{en,it}.json` for the page, `i18n/{en,it}.json` for the manifest name and the app label; the same keys in both languages |
-| What it needs | `dominevo.requires.server` is `>=0.1.30`, the first `@dominevo/server` that pins `@dominevo/types` 0.1.20 and `@dominevo/ui-library` 0.1.14, the floors of the peers |
+| What it needs | `dominevo.requires.server` is `>=0.1.31`, the first `@dominevo/server` that pins `@dominevo/types` 0.1.21 and `@dominevo/ui-library` 0.1.14, the floors of the peers |
 
 ## Run
 

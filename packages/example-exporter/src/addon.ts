@@ -1,14 +1,16 @@
-import { BaseAddon } from '@dominevo/types/addon'
+import {
+  BaseAddon,
+  deviceExportCapability,
+  integrationInstancesCapability,
+} from '@dominevo/types/addon'
 import {
   type AddonInitResult,
   createEvent,
-  deviceExportCapability,
   errMsg,
   EventCategory,
   ExportInstanceUnknownError,
   ExportNameRefusedError,
   type InferProvider,
-  integrationInstancesCapability,
   type RecordIntegrationInstances,
   type RecordsAccess,
 } from '@dominevo/types'

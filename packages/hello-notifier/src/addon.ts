@@ -1,10 +1,12 @@
-import { BaseAddon } from '@dominevo/types/addon'
+import {
+  BaseAddon,
+  integrationInstancesCapability,
+  logDestinationCapability,
+} from '@dominevo/types/addon'
 import {
   type AddonInitResult,
   createEvent,
   EventCategory,
-  integrationInstancesCapability,
-  logDestinationCapability,
   type RecordIntegrationInstances,
 } from '@dominevo/types'
 import { buildHelloInstances, type HelloDestinationBody, helloRecordKinds } from './instances.js'

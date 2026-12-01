@@ -1,10 +1,5 @@
-import {
-  type ConfigUISchema,
-  defineEntryKind,
-  entryBody,
-  type RecordsAccess,
-  RecordIntegrationInstances,
-} from '@dominevo/types'
+import { defineEntryKind, entryBody, RecordIntegrationInstances } from '@dominevo/types/addon'
+import { type ConfigUISchema, type RecordsAccess } from '@dominevo/types'
 import { z } from 'zod'
 
 /**

@@ -1,4 +1,9 @@
 import {
+  deviceAdoptionCapability,
+  deviceRemovalHookCapability,
+  integrationInstancesCapability,
+} from '@dominevo/types/addon'
+import {
   type AddonInitResult,
   armRemovalReconcile,
   BaseDeviceProvider,
@@ -8,13 +13,10 @@ import {
   type DeviceDataEntry,
   type DeviceRemovedInput,
   type DeviceRemovedResult,
-  deviceAdoptionCapability,
-  deviceRemovalHookCapability,
   DeviceType,
   errMsg,
   type IDevice,
   type IDeviceRemovalHookProvider,
-  integrationInstancesCapability,
   type IntegrationInstanceStatus,
   type RecordIntegrationInstances,
 } from '@dominevo/types'

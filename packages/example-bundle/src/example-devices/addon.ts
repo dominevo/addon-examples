@@ -1,10 +1,5 @@
-import { BaseAddon } from '@dominevo/types/addon'
-import {
-  type AddonInitResult,
-  createEvent,
-  deviceProviderCapability,
-  EventCategory,
-} from '@dominevo/types'
+import { BaseAddon, deviceProviderCapability } from '@dominevo/types/addon'
+import { type AddonInitResult, createEvent, EventCategory } from '@dominevo/types'
 import { EXAMPLE_DEVICES_ADDON_ID } from './catalog.js'
 import { createExampleDeviceProvider } from './provider.js'
 

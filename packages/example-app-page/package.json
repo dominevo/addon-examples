@@ -21,7 +21,7 @@
   "dominevo": {
     "displayName": "Example App Page",
     "requires": {
-      "server": ">=0.1.30"
+      "server": ">=0.1.31"
     },
     "addons": [
       {
@@ -72,7 +72,7 @@
     "deploy": "dominevo deploy ."
   },
   "peerDependencies": {
-    "@dominevo/types": ">=0.1.20",
+    "@dominevo/types": ">=0.1.21",
     "@dominevo/ui-library": ">=0.1.14",
     "react": ">=18",
     "react-dom": ">=18"
@@ -81,7 +81,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@dominevo/types": "^0.1.20",
+    "@dominevo/types": "^0.1.21",
     "typescript": "~5.9.3",
     "vite": "^8.0.11",
     "vitest": "^3.0.0",

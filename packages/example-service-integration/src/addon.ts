@@ -1,13 +1,15 @@
-import { BaseAddon } from '@dominevo/types/addon'
+import {
+  BaseAddon,
+  integrationInstancesCapability,
+  logDestinationCapability,
+} from '@dominevo/types/addon'
 import {
   type AddonInitResult,
   createEvent,
   errMsg,
   EventCategory,
   type InferProvider,
-  integrationInstancesCapability,
   type IntegrationInstanceStatus,
-  logDestinationCapability,
   type RecordIntegrationInstances,
 } from '@dominevo/types'
 import { FakeWebhookDestination } from './fake-webhook.js'

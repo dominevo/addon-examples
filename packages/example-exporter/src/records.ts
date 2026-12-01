@@ -1,4 +1,5 @@
-import { defineEntryKind, defineRecordKinds, entryBody } from '@dominevo/types'
+import { defineEntryKind, entryBody } from '@dominevo/types/addon'
+import { defineRecordKinds } from '@dominevo/types'
 import { z } from 'zod'
 
 /**

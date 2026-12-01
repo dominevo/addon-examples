@@ -1,7 +1,7 @@
+import { RecordIntegrationInstances } from '@dominevo/types/addon'
 import {
   type ConfigUISchema,
   type IntegrationInstanceStatus,
-  RecordIntegrationInstances,
   type RecordsAccess,
 } from '@dominevo/types'
 import { EXAMPLE_EXPORT_ADDON_ID } from './ids.js'
