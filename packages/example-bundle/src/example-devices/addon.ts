@@ -1,5 +1,5 @@
+import { BaseAddon } from '@dominevo/types/addon'
 import {
-  BaseAddon,
   type AddonInitResult,
   createEvent,
   deviceProviderCapability,

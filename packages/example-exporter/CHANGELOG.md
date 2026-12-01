@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The manifest key is `dominevo`; `dominevo.requires.server` is `>=0.1.30` and the `@dominevo/types` peer is `>=0.1.20`. The build is self-contained (types bundled and tree-shaken), and `BaseAddon` comes from `@dominevo/types/addon`. Instance descriptions declare `kinds`.
 ### Added
 
 - First version: a `device-export` provider with several named targets (`integration-instances`, `instanceMode: 'multiple'`), per-instance exposure, a `Push now` action button in the instance form and a per-instance state record.

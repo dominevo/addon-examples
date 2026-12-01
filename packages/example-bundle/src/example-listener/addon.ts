@@ -1,4 +1,5 @@
-import { BaseAddon, EventCategory, type SystemEvent } from '@dominevo/types'
+import { BaseAddon } from '@dominevo/types/addon'
+import { EventCategory, type SystemEvent } from '@dominevo/types'
 
 export const EXAMPLE_LISTENER_ADDON_ID = 'example-listener'
 

@@ -19,6 +19,8 @@ export const ExposureBodySchema = z.object({
   /** The instance the device is exposed on. Indexed: "everything of this target" is one lookup. */
   instance: z.string(),
   deviceId: z.string(),
+  /** The operator's name for the device on this target; absent = the device's own name. */
+  exposedName: z.string().optional(),
 })
 export type ExposureBody = z.infer<typeof ExposureBodySchema>
 

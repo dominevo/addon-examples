@@ -111,6 +111,7 @@ export function buildWebhookInstances(
       instanceMode: 'multiple',
       kind: 'webhook',
       canTest: true,
+      kinds: [{ id: 'webhook', label: 'Webhook', functionCap: 'log-destination' }],
     },
     formSchema: () => buildWebhookForm(),
     initialBody: (name): WebhookBody => ({ name, minLevel: 'info' }),

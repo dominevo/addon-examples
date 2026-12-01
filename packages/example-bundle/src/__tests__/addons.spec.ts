@@ -11,12 +11,7 @@ interface DeviceList {
 }
 
 interface LogWrite {
-  write(entry: {
-    timestamp: Date
-    level: 'info'
-    scope: string[]
-    message: string
-  }): Promise<void>
+  write(entry: { timestamp: Date; level: 'info'; scope: string[]; message: string }): Promise<void>
 }
 
 function isDeviceList(value: object): value is DeviceList {

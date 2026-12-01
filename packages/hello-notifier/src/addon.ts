@@ -1,5 +1,5 @@
+import { BaseAddon } from '@dominevo/types/addon'
 import {
-  BaseAddon,
   type AddonInitResult,
   createEvent,
   EventCategory,
@@ -7,11 +7,7 @@ import {
   logDestinationCapability,
   type RecordIntegrationInstances,
 } from '@dominevo/types'
-import {
-  buildHelloInstances,
-  type HelloDestinationBody,
-  helloRecordKinds,
-} from './instances.js'
+import { buildHelloInstances, type HelloDestinationBody, helloRecordKinds } from './instances.js'
 import { HELLO_NOTIFIER_ADDON_ID, createHelloLogDestination, type HelloTarget } from './sink.js'
 
 /**

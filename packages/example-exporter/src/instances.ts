@@ -81,6 +81,7 @@ export function buildTargetInstances(
       instanceMode: 'multiple',
       kind: 'export-target',
       canTest: false,
+      kinds: [{ id: 'export-target', label: 'Export target', functionCap: 'device-export' }],
     },
     formSchema: (id) => buildTargetForm(id),
     initialBody: (name): TargetBody => ({ name, topicPrefix: 'camstack' }),

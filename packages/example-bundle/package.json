@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "description": "Bundle example: one npm package, three addons, with runner placement and a shared group.",
   "keywords": [
-    "camstack",
+    "dominevo",
     "addon",
-    "camstack-addon",
+    "dominevo-addon",
     "device-provider",
     "log-destination"
   ],
@@ -26,9 +26,12 @@
   "engines": {
     "node": ">=22"
   },
-  "camstack": {
+  "dominevo": {
     "displayName": "Example Bundle",
     "description": "Fake devices plus two frame-free observers that share one runner.",
+    "requires": {
+      "server": ">=0.1.30"
+    },
     "bundle": {
       "displayName": "Example Bundle",
       "description": "One install unit. Enable, settings, and runners stay per addon.",
@@ -116,10 +119,10 @@
     "deploy": "dominevo deploy ."
   },
   "peerDependencies": {
-    "@dominevo/types": "*"
+    "@dominevo/types": ">=0.1.20"
   },
   "devDependencies": {
-    "@dominevo/types": "^0.1.0",
+    "@dominevo/types": "^0.1.20",
     "@trpc/client": "^11.16.0",
     "@types/node": "^24.10.1",
     "tsx": "^4.20.6",

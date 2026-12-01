@@ -59,6 +59,8 @@ export function buildHelloInstances(
       instanceMode: 'multiple',
       kind: 'destination',
       canTest: false,
+      // One kind, named after the capability it configures (D1013).
+      kinds: [{ id: 'destination', label: 'Log destination', functionCap: 'log-destination' }],
     },
     formSchema: () => HELLO_DESTINATION_FORM,
     initialBody: (name): HelloDestinationBody => ({ name }),

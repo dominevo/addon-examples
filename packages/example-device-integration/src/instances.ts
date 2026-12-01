@@ -98,6 +98,7 @@ export function buildAccountInstances(
       instanceMode: 'multiple',
       kind: 'account',
       canTest: true,
+      kinds: [{ id: 'account', label: 'Cloud account', functionCap: 'device-provider' }],
     },
     formSchema: () => buildAccountForm(),
     initialBody: (name): CloudAccountBody => ({ name, region: 'eu' }),

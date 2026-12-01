@@ -14,7 +14,7 @@ interface ExecutionBlock {
 function executionOf(id: string): ExecutionBlock {
   const raw: unknown = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf8'))
   if (typeof raw !== 'object' || raw === null) throw new Error('package.json')
-  const camstack = Reflect.get(raw, 'camstack')
+  const camstack = Reflect.get(raw, 'dominevo')
   if (typeof camstack !== 'object' || camstack === null) throw new Error('camstack')
   const addons = Reflect.get(camstack, 'addons')
   if (!Array.isArray(addons)) throw new Error('addons')

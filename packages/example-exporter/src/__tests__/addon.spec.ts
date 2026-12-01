@@ -11,7 +11,9 @@ interface Instances {
 }
 
 interface Exporter {
-  getStatus(input: { instanceId?: string }): Promise<{ linkState: string; exposedDeviceCount: number }>
+  getStatus(input: {
+    instanceId?: string
+  }): Promise<{ linkState: string; exposedDeviceCount: number }>
   listExposedDevices(input: { instanceId?: string }): Promise<readonly { deviceId: string }[]>
   exposeDevice(input: { instanceId: string; deviceId: string }): Promise<void>
   unexposeDevice(input: { instanceId: string; deviceId: string }): Promise<void>
@@ -71,19 +73,19 @@ describe('ExampleDeviceExportAddon', () => {
     await exporter.exposeDevice({ instanceId: a.id, deviceId: '11' })
     await exporter.exposeDevice({ instanceId: b.id, deviceId: '10' })
 
-    expect((await exporter.listExposedDevices({ instanceId: a.id })).map((d) => d.deviceId)).toEqual(
-      ['10', '11'],
-    )
-    expect((await exporter.listExposedDevices({ instanceId: b.id })).map((d) => d.deviceId)).toEqual(
-      ['10'],
-    )
+    expect(
+      (await exporter.listExposedDevices({ instanceId: a.id })).map((d) => d.deviceId),
+    ).toEqual(['10', '11'])
+    expect(
+      (await exporter.listExposedDevices({ instanceId: b.id })).map((d) => d.deviceId),
+    ).toEqual(['10'])
     expect(await exporter.getStatus({ instanceId: a.id })).toMatchObject({ exposedDeviceCount: 2 })
     expect(await exporter.getStatus({})).toMatchObject({ exposedDeviceCount: 3 })
 
     await exporter.unexposeDevice({ instanceId: a.id, deviceId: '10' })
-    expect((await exporter.listExposedDevices({ instanceId: b.id })).map((d) => d.deviceId)).toEqual(
-      ['10'],
-    )
+    expect(
+      (await exporter.listExposedDevices({ instanceId: b.id })).map((d) => d.deviceId),
+    ).toEqual(['10'])
   })
 
   it('refuses an instance it does not serve, by name', async () => {
@@ -124,9 +126,9 @@ describe('ExampleDeviceExportAddon', () => {
 
     await instances.deleteInstance({ id: a.id })
 
-    expect((await exporter.listExposedDevices({ instanceId: b.id })).map((d) => d.deviceId)).toEqual(
-      ['20'],
-    )
+    expect(
+      (await exporter.listExposedDevices({ instanceId: b.id })).map((d) => d.deviceId),
+    ).toEqual(['20'])
     expect([...(mem.tables.get('export-state') ?? new Map()).keys()]).toEqual([b.id])
     expect([...(mem.tables.get('exposures') ?? new Map()).keys()]).toEqual([`${b.id}:20`])
   })

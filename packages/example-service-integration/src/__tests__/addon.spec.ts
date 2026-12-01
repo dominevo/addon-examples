@@ -39,7 +39,10 @@ function isInstances(value: object): value is Instances {
 
 async function start() {
   const mem = makeInMemoryRecords('example-service-integration')
-  const harness = createFakeAddonContext({ id: 'example-service-integration', records: mem.records })
+  const harness = createFakeAddonContext({
+    id: 'example-service-integration',
+    records: mem.records,
+  })
   const addon = new ExampleServiceIntegrationAddon()
   const result = await addon.initialize(harness.ctx)
   const providers = result?.providers ?? []

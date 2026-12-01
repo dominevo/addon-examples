@@ -39,8 +39,7 @@ function packageNameOf(raw: unknown): string {
 
 function camstackOf(raw: unknown): unknown {
   if (typeof raw !== 'object' || raw === null) return undefined
-  // `dominevo` is the manifest key; `camstack` is the legacy spelling.
-  return Reflect.get(raw, 'dominevo') ?? Reflect.get(raw, 'camstack')
+  return Reflect.get(raw, 'dominevo')
 }
 
 async function entrySources(pkgDir: string): Promise<Readonly<Record<string, string>> | null> {

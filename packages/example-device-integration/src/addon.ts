@@ -19,11 +19,7 @@ import {
   type RecordIntegrationInstances,
 } from '@dominevo/types'
 import { buildAdoptionProvider } from './adoption.js'
-import {
-  ExampleGatewayDevice,
-  ExampleSensorDevice,
-  EXAMPLE_SYSTEM,
-} from './devices.js'
+import { ExampleGatewayDevice, ExampleSensorDevice, EXAMPLE_SYSTEM } from './devices.js'
 import { type CloudDevice, FakeCloud } from './fake-cloud.js'
 import {
   buildAccountInstances,
@@ -91,7 +87,8 @@ export class ExampleDeviceIntegrationAddon extends BaseDeviceProvider {
   protected override async onInitialize(): Promise<AddonInitResult> {
     const regs = this.providerRegistrationsFromSuper(await super.onInitialize())
     const records = this.ctx.records
-    if (records === undefined) throw new Error('example-device-integration: ctx.records is required')
+    if (records === undefined)
+      throw new Error('example-device-integration: ctx.records is required')
     await records.declare({ ...deviceRecordKinds, ...readingRecordKinds })
     const instances = buildAccountInstances(records, {
       cloud: this.cloud,
@@ -167,10 +164,7 @@ export class ExampleDeviceIntegrationAddon extends BaseDeviceProvider {
     }
   }
 
-  protected override generateStableId(
-    _type: DeviceType,
-    config?: Record<string, unknown>,
-  ): string {
+  protected override generateStableId(_type: DeviceType, config?: Record<string, unknown>): string {
     const integrationId = config?.['integrationId']
     const remoteId = config?.['remoteId']
     if (typeof integrationId !== 'string' || typeof remoteId !== 'string') {
@@ -367,9 +361,7 @@ export class ExampleDeviceIntegrationAddon extends BaseDeviceProvider {
   async listDeviceData(): Promise<readonly DeviceDataEntry[]> {
     const records = this.ctx.records
     if (records === undefined) return []
-    const page = await records
-      .kind(readingRecordKinds.readings)
-      .query({ limit: READINGS_PAGE })
+    const page = await records.kind(readingRecordKinds.readings).query({ limit: READINGS_PAGE })
     const counts = new Map<number, number>()
     for (const row of page.records) {
       if (row.deviceId !== null) counts.set(row.deviceId, (counts.get(row.deviceId) ?? 0) + 1)

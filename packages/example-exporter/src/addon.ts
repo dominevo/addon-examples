@@ -1,11 +1,12 @@
+import { BaseAddon } from '@dominevo/types/addon'
 import {
   type AddonInitResult,
-  BaseAddon,
   createEvent,
   deviceExportCapability,
   errMsg,
   EventCategory,
   ExportInstanceUnknownError,
+  ExportNameRefusedError,
   type InferProvider,
   integrationInstancesCapability,
   type RecordIntegrationInstances,
@@ -34,6 +35,9 @@ const SUPPORTED_KINDS: readonly string[] = ['camera', 'switch', 'sensor']
  * The "Push now" button of its form is a custom action, and what the push observed lives in a
  * per-instance state record, not in the target's settings.
  */
+/** The longest name this example's target accepts. */
+const MAX_EXPOSED_NAME = 64
+
 export class ExampleDeviceExportAddon extends BaseAddon<Record<string, never>> {
   /** The simulated remote. A real addon would hold a client for the target ecosystem here. */
   readonly broker = new FakeBroker()
@@ -113,7 +117,9 @@ export class ExampleDeviceExportAddon extends BaseAddon<Record<string, never>> {
   }
 
   private async stateOf(instanceId: string): Promise<StateBody | null> {
-    const row = await this.requireRecords().kind(exporterRecordKinds['export-state']).get(instanceId)
+    const row = await this.requireRecords()
+      .kind(exporterRecordKinds['export-state'])
+      .get(instanceId)
     return row === null ? null : row.data
   }
 
@@ -134,7 +140,10 @@ export class ExampleDeviceExportAddon extends BaseAddon<Record<string, never>> {
     const exposed = await this.exposuresOf(id)
     const prefix = target?.topicPrefix ?? 'camstack'
     for (const device of exposed) {
-      this.broker.publish(`${prefix}/${device.deviceId}`, JSON.stringify({ deviceId: device.deviceId }))
+      this.broker.publish(
+        `${prefix}/${device.deviceId}`,
+        JSON.stringify({ deviceId: device.deviceId }),
+      )
     }
     const previous = await this.stateOf(id)
     await this.requireRecords()
@@ -186,9 +195,14 @@ export class ExampleDeviceExportAddon extends BaseAddon<Record<string, never>> {
         return [...SUPPORTED_KINDS]
       },
       listExposedDevices: async ({ instanceId }) => {
-        const out: { deviceId: string }[] = []
+        const out: { deviceId: string; exposedName?: string }[] = []
         for (const id of this.targetIds(instanceId)) {
-          for (const device of await this.exposuresOf(id)) out.push({ deviceId: device.deviceId })
+          for (const device of await this.exposuresOf(id)) {
+            out.push({
+              deviceId: device.deviceId,
+              ...(device.exposedName === undefined ? {} : { exposedName: device.exposedName }),
+            })
+          }
         }
         return out
       },
@@ -196,13 +210,37 @@ export class ExampleDeviceExportAddon extends BaseAddon<Record<string, never>> {
         this.targetIds(instanceId)
         await this.requireRecords()
           .kind(exporterRecordKinds.exposures)
-          .put({ id: exposureRowId(instanceId, deviceId), data: { instance: instanceId, deviceId } })
+          .put({
+            id: exposureRowId(instanceId, deviceId),
+            data: { instance: instanceId, deviceId },
+          })
       },
       unexposeDevice: async ({ instanceId, deviceId }) => {
         this.targetIds(instanceId)
         await this.requireRecords()
           .kind(exporterRecordKinds.exposures)
           .delete(exposureRowId(instanceId, deviceId))
+      },
+      // The name the target shows for a device. Blank or null clears it; a refusal is typed and
+      // `dryRun` refuses exactly as a real call would while writing nothing (D1049).
+      setExposedName: async ({ instanceId, deviceId, name, dryRun }) => {
+        this.targetIds(instanceId)
+        const kind = this.requireRecords().kind(exporterRecordKinds.exposures)
+        const row = await kind.get(exposureRowId(instanceId, deviceId))
+        if (row === null) throw new ExportNameRefusedError(instanceId, 'the device is not exposed')
+        const trimmed = (name ?? '').trim()
+        if (trimmed.length > MAX_EXPOSED_NAME) {
+          throw new ExportNameRefusedError(
+            instanceId,
+            `a name has at most ${MAX_EXPOSED_NAME} characters`,
+          )
+        }
+        if (dryRun === true) return
+        const { exposedName: _previous, ...rest } = row.data
+        await kind.put({
+          id: exposureRowId(instanceId, deviceId),
+          data: trimmed === '' ? rest : { ...rest, exposedName: trimmed },
+        })
       },
       // The per-device panel of a `device-export` cap. This example has no per-device knobs: no
       // panel is offered, and a patch that arrives anyway is refused instead of accepted silently.

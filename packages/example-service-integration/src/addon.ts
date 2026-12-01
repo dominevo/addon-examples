@@ -1,5 +1,5 @@
+import { BaseAddon } from '@dominevo/types/addon'
 import {
-  BaseAddon,
   type AddonInitResult,
   createEvent,
   errMsg,
@@ -55,7 +55,8 @@ export class ExampleServiceIntegrationAddon extends BaseAddon<Record<string, nev
 
   protected async onInitialize(): Promise<AddonInitResult> {
     const records = this.ctx.records
-    if (records === undefined) throw new Error('example-service-integration: ctx.records is required')
+    if (records === undefined)
+      throw new Error('example-service-integration: ctx.records is required')
     await records.declare(serviceRecordKinds)
     const instances = buildWebhookInstances(records, {
       webhook: this.remote,
@@ -104,7 +105,9 @@ export class ExampleServiceIntegrationAddon extends BaseAddon<Record<string, nev
           statuses.set(id, { state: read.enabled ? 'unknown' : 'off' })
         } else {
           const token =
-            read.secrets === 'unavailable' ? (targets.get(id)?.token ?? '') : (read.body.token ?? '')
+            read.secrets === 'unavailable'
+              ? (targets.get(id)?.token ?? '')
+              : (read.body.token ?? '')
           targets.set(id, {
             url: read.body.url ?? '',
             token,

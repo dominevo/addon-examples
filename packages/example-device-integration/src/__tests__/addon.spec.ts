@@ -26,11 +26,7 @@ interface Instances {
 }
 
 interface Adoption {
-  listCandidates(input: {
-    integrationId: string
-    page: number
-    pageSize: number
-  }): Promise<{
+  listCandidates(input: { integrationId: string; page: number; pageSize: number }): Promise<{
     candidates: readonly {
       childNativeId: string
       type: string
@@ -98,9 +94,10 @@ async function start() {
 }
 
 describe('account instance record', () => {
-  it('declares the password a secret by type and has no enabled switch', () => {
+  it('declares the password a secret by type and carries its own enabled switch', () => {
     expect(cloudAccountKind.declaration.secretPaths).toContain('password')
-    expect(Object.keys(cloudAccountKind.schema.shape)).not.toContain('enabled')
+    // D996: the record body is the one store of the switch; `entryBody` adds it.
+    expect(Object.keys(cloudAccountKind.schema.shape)).toContain('enabled')
   })
 })
 

@@ -135,7 +135,11 @@ export function buildAdoptionProvider(deps: AdoptionDeps): IDeviceAdoptionProvid
             device,
             name: perCandidate?.[remoteId]?.name ?? device.name,
           })
-          adopted.push({ childNativeId: remoteId, parentDeviceId: deviceId, accessoryDeviceIds: [] })
+          adopted.push({
+            childNativeId: remoteId,
+            parentDeviceId: deviceId,
+            accessoryDeviceIds: [],
+          })
         } catch (err: unknown) {
           deps.logger.warn('example adopt: failed to adopt a device', {
             meta: { remoteId, integrationId, error: errMsg(err) },

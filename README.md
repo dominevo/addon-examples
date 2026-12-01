@@ -26,7 +26,7 @@ npm test
 npm run validate
 ```
 
-`validate` checks the `dominevo` block (`addons[]`, `requires`; the legacy `camstack` key is still read) against the keys in `@dominevo/types`
+`validate` checks the `dominevo` block (`addons[]`, `requires`) against the keys in `@dominevo/types`
 and checks each capability name against `KNOWN_CAP_NAMES`. It is the
 standalone equivalent of `dominevo develop validate`. That CLI reads a
 camstack-server checkout; this script does not.
@@ -34,29 +34,29 @@ camstack-server checkout; this script does not.
 ## package.json
 
 Both packages are ESM (`"type": "module"`). Names follow
-`@dominevo/addon-<name>`. Keywords include `camstack`, `addon`, and
-`camstack-addon` so a hub search can see them.
+`@dominevo/addon-<name>`. Keywords include `dominevo`, `addon`, and
+`dominevo-addon` so a hub search can see them.
 
 | Field | Role |
 | --- | --- |
-| `main` / `exports` | Point at `dist/`. The hub loads each addon's `dominevo.addons[].entry` (older examples: `camstack`), not the package barrel. |
+| `main` / `exports` | Point at `dist/`. The hub loads each addon's `dominevo.addons[].entry`, not the package barrel. |
 | `files` | What `npm publish` ships: `dist`, `README.md`, `CHANGELOG.md`, plus `assets` and `python` when those exist. The hub shows the README and changelog before install. |
 | `engines` | `node >= 22`. |
-| `peerDependencies` | `@dominevo/types` — the hub already has it. This build leaves `@dominevo/types` external. |
+| `peerDependencies` | `@dominevo/types` — the hub already has it. The builds are `self-contained`: `@dominevo/types`, `@dominevo/sdk` and `zod` are bundled and tree-shaken (`tools/vite-lib.preset.ts`); `dominevo.requires.server` names the oldest server that pins the peer floors. |
 | `devDependencies` | The compiler, vite, vitest, and a pinned `@dominevo/types` so `npm test` typechecks. |
-| `camstack` | The manifest. See the bundle README for every key. |
+| `dominevo` | The manifest. See the bundle README for every key. |
 | `scripts.build` | `tsc --noEmit` then `vite build`. |
 | `scripts.test` | `vitest run`. |
 | `scripts.validate` | The manifest check. |
-| `scripts.deploy` | `dominevo deploy .` against a dev hub. The `camstack` CLI is installed on the operator machine; it is not a dependency of these packages. |
+| `scripts.deploy` | `dominevo deploy .` against a dev hub. The `dominevo` CLI is installed on the operator machine; it is not a dependency of these packages. |
 
 ### What the hub provides, and what a bundle may inline
 
 From `tools/build/vite-lib.preset.ts` in camstack-server:
 
 * Always host-resolved: `@dominevo/system` (and subpaths), `@dominevo/ui-library`, `@dominevo/shm-ring`, and `@dominevo/types/*` subpaths such as `@dominevo/types/node`.
-* `framework` builds also leave `@dominevo/types`, `@dominevo/sdk`, `zod`, and `@trpc/server` / `@trpc/client` external. These examples do that, and declare `@dominevo/types` as a peer.
-* `self-contained` builds (the mode current addons in that repo pass) inline `@dominevo/types`, `zod`, and `@dominevo/sdk`. They still peer or externalise `@dominevo/system` and `@dominevo/ui-library`. Add those peers when your source imports them.
+* `framework` builds also leave `@dominevo/types`, `@dominevo/sdk`, `zod`, and `@trpc/server` / `@trpc/client` external. 
+* `self-contained` builds (the mode these examples use) inline `@dominevo/types`, `zod`, and `@dominevo/sdk`. They still peer or externalise `@dominevo/system` and `@dominevo/ui-library`. Add those peers when your source imports them.
 
 Do not put secrets in `dependencies`, scripts, or the manifest. A `password` settings field is stored by the keychain.
 

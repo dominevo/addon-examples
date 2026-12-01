@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "description": "Devices example: a fake cloud account as a typed instance, discovery and adoption, a Gateway sibling, per-device settings and a removal hook.",
   "keywords": [
-    "camstack",
+    "dominevo",
     "addon",
-    "camstack-addon",
+    "dominevo-addon",
     "device-provider",
     "device-adoption"
   ],
@@ -25,9 +25,12 @@
   "engines": {
     "node": ">=22"
   },
-  "camstack": {
+  "dominevo": {
     "displayName": "Example Device Integration",
     "description": "A simulated cloud account whose devices are discovered and adopted.",
+    "requires": {
+      "server": ">=0.1.30"
+    },
     "addons": [
       {
         "id": "example-device-integration",
@@ -77,10 +80,10 @@
     "deploy": "dominevo deploy ."
   },
   "peerDependencies": {
-    "@dominevo/types": "*"
+    "@dominevo/types": ">=0.1.20"
   },
   "devDependencies": {
-    "@dominevo/types": "^0.1.0",
+    "@dominevo/types": "^0.1.20",
     "@trpc/client": "^11.16.0",
     "@types/node": "^24.10.1",
     "tsx": "^4.20.6",

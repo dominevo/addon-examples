@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "description": "Exporter example: a device-export provider with one target per instance, per-instance exposure, an instance-form action button and a state record.",
   "keywords": [
-    "camstack",
+    "dominevo",
     "addon",
-    "camstack-addon",
+    "dominevo-addon",
     "device-export",
     "integration-instances"
   ],
@@ -25,9 +25,12 @@
   "engines": {
     "node": ">=22"
   },
-  "camstack": {
+  "dominevo": {
     "displayName": "Example Device Export",
     "description": "Publishes the devices an operator picks to named export targets; each target is a typed instance with its own exposure list.",
+    "requires": {
+      "server": ">=0.1.30"
+    },
     "addons": [
       {
         "id": "example-device-export",
@@ -65,10 +68,10 @@
     "deploy": "dominevo deploy ."
   },
   "peerDependencies": {
-    "@dominevo/types": "*"
+    "@dominevo/types": ">=0.1.20"
   },
   "devDependencies": {
-    "@dominevo/types": "^0.1.0",
+    "@dominevo/types": "^0.1.20",
     "@trpc/client": "^11.16.0",
     "@types/node": "^24.10.1",
     "tsx": "^4.20.6",

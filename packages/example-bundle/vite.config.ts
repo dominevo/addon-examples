@@ -1,43 +1,10 @@
-import { defineConfig, type UserConfig } from 'vite'
+import { buildLibPreset } from './tools/vite-lib.preset.ts'
 import { ENTRY_SOURCES } from './src/entries.ts'
 
 /**
- * Same host-external list as hello-notifier. See that vite.config.ts
- * for which packages the hub resolves and which a self-contained addon
- * build in camstack-server would inline instead.
+ * `self-contained` build (what the addons in the server repository use): `@dominevo/types`,
+ * `@dominevo/sdk` and `zod` are bundled and tree-shaken, so a runner does not load the whole
+ * capability schema graph. `@dominevo/system`, `@dominevo/ui-library` and the
+ * `@dominevo/types/*` subpaths stay host-resolved.
  */
-const HOST_EXTERNALS: ReadonlyArray<RegExp> = [
-  /^@dominevo\/types(\/.*)?$/,
-  /^@dominevo\/system(\/.*)?$/,
-  /^@dominevo\/sdk(\/.*)?$/,
-  /^@dominevo\/ui-library(\/.*)?$/,
-  /^@dominevo\/shm-ring(\/.*)?$/,
-  /^zod(\/.*)?$/,
-  /^@trpc\/server(\/.*)?$/,
-  /^@trpc\/client(\/.*)?$/,
-  /^node:/,
-]
-
-const config: UserConfig = {
-  build: {
-    target: 'node22',
-    outDir: 'dist',
-    emptyOutDir: true,
-    minify: false,
-    sourcemap: false,
-    ssr: true,
-    lib: {
-      entry: ENTRY_SOURCES,
-      formats: ['es'],
-      fileName: (_format, entryName) => `${entryName}.js`,
-    },
-    rollupOptions: {
-      external: [...HOST_EXTERNALS],
-      output: {
-        manualChunks: () => null,
-      },
-    },
-  },
-}
-
-export default defineConfig(config)
+export default buildLibPreset({ entries: ENTRY_SOURCES, externals: 'self-contained' })

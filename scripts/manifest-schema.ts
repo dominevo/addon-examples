@@ -1,6 +1,5 @@
 /**
- * Strict checker for the `dominevo` block of `package.json` (the legacy key
- * `camstack` is still read, so the older examples keep validating).
+ * Strict checker for the `dominevo` block of `package.json`.
  *
  * The platform's source of truth is the TypeScript interfaces in
  * `@dominevo/types` (`AddonDeclaration`, `AddonExecution`,

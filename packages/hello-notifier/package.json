@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "description": "Single-addon example: a log-destination provider configured through typed instance records, with a keychain password.",
   "keywords": [
-    "camstack",
+    "dominevo",
     "addon",
-    "camstack-addon",
+    "dominevo-addon",
     "log-destination"
   ],
   "license": "MIT",
@@ -24,9 +24,12 @@
   "engines": {
     "node": ">=22"
   },
-  "camstack": {
+  "dominevo": {
     "displayName": "Hello Notifier",
     "description": "Example package that ships one addon.",
+    "requires": {
+      "server": ">=0.1.30"
+    },
     "addons": [
       {
         "id": "hello-notifier",
@@ -64,10 +67,10 @@
     "deploy": "dominevo deploy ."
   },
   "peerDependencies": {
-    "@dominevo/types": "*"
+    "@dominevo/types": ">=0.1.20"
   },
   "devDependencies": {
-    "@dominevo/types": "^0.1.0",
+    "@dominevo/types": "^0.1.20",
     "@trpc/client": "^11.16.0",
     "@types/node": "^24.10.1",
     "tsx": "^4.20.6",

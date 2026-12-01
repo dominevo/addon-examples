@@ -2,7 +2,7 @@
 
 One npm package, three addons. The package is the install unit
 (`AddonPackageManifest`, `packages/types/src/interfaces/addon.ts:1375-1454`).
-`camstack.bundle` (`addon.ts:1404-1418`, `AddonBundleManifest` at
+`dominevo.bundle` (`addon.ts:1404-1418`, `AddonBundleManifest` at
 `addon.ts:1456-1463`) is what the admin UI uses to draw them as one card.
 
 | Addon | Runner | Capability |
@@ -20,7 +20,7 @@ returns the addon id.
 
 ## Manifest keys
 
-The block is `package.json` → `camstack`. Keys come from
+The block is `package.json` → `dominevo`. Keys come from
 `AddonDeclaration` (`addon.ts:1121-1321`). This repo's
 `scripts/manifest-schema.ts` rejects any other key. There is no `widgets`
 key; a widget is the `addon-widgets` capability, not a manifest field.

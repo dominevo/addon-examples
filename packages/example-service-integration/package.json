@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "description": "Services example: a typed connection to a fake webhook, with a keychain secret, a test and a log-destination it provides.",
   "keywords": [
-    "camstack",
+    "dominevo",
     "addon",
-    "camstack-addon",
+    "dominevo-addon",
     "log-destination",
     "integration-instances"
   ],
@@ -25,9 +25,12 @@
   "engines": {
     "node": ">=22"
   },
-  "camstack": {
+  "dominevo": {
     "displayName": "Example Service Integration",
     "description": "Fans log lines out to webhook destinations, each a typed instance with a keychain token and a connection test.",
+    "requires": {
+      "server": ">=0.1.30"
+    },
     "addons": [
       {
         "id": "example-service-integration",
@@ -65,10 +68,10 @@
     "deploy": "dominevo deploy ."
   },
   "peerDependencies": {
-    "@dominevo/types": "*"
+    "@dominevo/types": ">=0.1.20"
   },
   "devDependencies": {
-    "@dominevo/types": "^0.1.0",
+    "@dominevo/types": "^0.1.20",
     "@trpc/client": "^11.16.0",
     "@types/node": "^24.10.1",
     "tsx": "^4.20.6",

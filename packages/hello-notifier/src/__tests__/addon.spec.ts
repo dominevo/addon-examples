@@ -19,10 +19,7 @@ interface LogWrite {
 
 interface Instances {
   createInstance(input: { id?: string; name: string }): Promise<{ id: string }>
-  updateInstance(input: {
-    id: string
-    values: Record<string, unknown>
-  }): Promise<{ ok: true }>
+  updateInstance(input: { id: string; values: Record<string, unknown> }): Promise<{ ok: true }>
 }
 
 function isLogWrite(value: object): value is LogWrite {
@@ -81,9 +78,9 @@ describe('HelloNotifierAddon', () => {
     expect(harness.events.some((event) => event.category === EventCategory.ProviderStarted)).toBe(
       true,
     )
-    expect(JSON.stringify([...(mem.tables.get('destinations') ?? new Map()).values()])).not.toContain(
-      SECRET,
-    )
+    expect(
+      JSON.stringify([...(mem.tables.get('destinations') ?? new Map()).values()]),
+    ).not.toContain(SECRET)
     const dumped = JSON.stringify(harness.lines)
     expect(dumped).not.toContain(SECRET)
     expect(dumped).toContain('ping')
