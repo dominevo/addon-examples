@@ -5,7 +5,7 @@
  * `@dominevo/types` (`AddonDeclaration`, `AddonExecution`,
  * `AddonPackageManifest`). No Zod schema for that block is exported, so
  * this file lists the same keys and rejects anything else. Line numbers
- * below point at camstack-server `packages/types/src/interfaces/addon.ts`
+ * below point at dominevo/server `packages/types/src/interfaces/addon.ts`
  * unless another file is named.
  */
 import { z } from 'zod'
@@ -153,7 +153,7 @@ export const addonBundleSchema = z
   .strict()
 
 /** `AddonPackageManifest` — addon.ts:1375-1454. */
-export const camstackPackageSchema = z
+export const dominevoPackageSchema = z
   .object({
     displayName: z.string().optional(),
     description: z.string().optional(),
@@ -172,5 +172,5 @@ export const camstackPackageSchema = z
   })
   .strict()
 
-export type CamstackPackageManifest = z.infer<typeof camstackPackageSchema>
+export type DominevoPackageManifest = z.infer<typeof dominevoPackageSchema>
 export type AddonDeclarationInput = z.infer<typeof addonDeclarationSchema>

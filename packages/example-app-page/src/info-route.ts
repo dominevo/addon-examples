@@ -20,7 +20,8 @@ export function buildInfo(nodeId: string, now: Date): InfoPayload {
 export function infoHandler(nodeId: string): DataPlaneHandler {
   return (req: IncomingMessage, res: ServerResponse): void => {
     const path = (req.url ?? '').split('?')[0] ?? ''
-    // The hub forwards the path below the prefix; `endsWith` also accepts the full path.
+    // The hub forwards the path below the prefix. `endsWith` is deliberately loose for this
+    // example (it also accepts the full path); a real route would match its paths exactly.
     if (req.method !== 'GET' || !path.endsWith('/info')) {
       res.writeHead(404, { 'content-type': 'application/json' })
       res.end(JSON.stringify({ error: 'not-found' }))

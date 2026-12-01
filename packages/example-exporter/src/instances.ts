@@ -35,7 +35,7 @@ export function buildTargetForm(id: string | null): ConfigUISchema {
             key: 'topicPrefix',
             label: 'Topic prefix',
             description: 'Every published message of this target starts with it.',
-            placeholder: 'camstack/home',
+            placeholder: 'dominevo/home',
           },
         ],
       },
@@ -84,7 +84,7 @@ export function buildTargetInstances(
       kinds: [{ id: 'export-target', label: 'Export target', functionCap: 'device-export' }],
     },
     formSchema: (id) => buildTargetForm(id),
-    initialBody: (name): TargetBody => ({ name, topicPrefix: 'camstack' }),
+    initialBody: (name): TargetBody => ({ name, topicPrefix: 'dominevo' }),
     mintId: () => nextTargetId(deps.knownIds()),
     configured: (body) => (body.topicPrefix ?? '') !== '',
     health: (_body, id) => {

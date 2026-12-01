@@ -29,7 +29,7 @@ npm run validate
 `validate` checks the `dominevo` block (`addons[]`, `requires`) against the keys in `@dominevo/types`
 and checks each capability name against `KNOWN_CAP_NAMES`. It is the
 standalone equivalent of `dominevo develop validate`. That CLI reads a
-camstack-server checkout; this script does not.
+dominevo/server checkout; this script does not.
 
 ## package.json
 
@@ -52,7 +52,7 @@ Both packages are ESM (`"type": "module"`). Names follow
 
 ### What the hub provides, and what a bundle may inline
 
-From `tools/build/vite-lib.preset.ts` in camstack-server:
+From `tools/build/vite-lib.preset.ts` in dominevo/server:
 
 * Always host-resolved: `@dominevo/system` (and subpaths), `@dominevo/ui-library`, `@dominevo/shm-ring`, and `@dominevo/types/*` subpaths such as `@dominevo/types/node`.
 * `framework` builds also leave `@dominevo/types`, `@dominevo/sdk`, `zod`, and `@trpc/server` / `@trpc/client` external. 

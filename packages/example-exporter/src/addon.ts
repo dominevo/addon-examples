@@ -140,7 +140,7 @@ export class ExampleDeviceExportAddon extends BaseAddon<Record<string, never>> {
     if (id === undefined) return 0
     const target = await this.requireInstances().getResolved(id)
     const exposed = await this.exposuresOf(id)
-    const prefix = target?.topicPrefix ?? 'camstack'
+    const prefix = target?.topicPrefix ?? 'dominevo'
     for (const device of exposed) {
       this.broker.publish(
         `${prefix}/${device.deviceId}`,

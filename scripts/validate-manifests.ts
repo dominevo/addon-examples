@@ -2,16 +2,16 @@
  * Manifest check for this repo — the standalone stand-in for
  * `dominevo develop validate` / MCP `validate_addon`.
  *
- * Those tools read the camstack-server workspace catalogue. Here the
+ * Those tools read the dominevo/server workspace catalogue. Here the
  * capability names are checked against `KNOWN_CAP_NAMES` from
  * `@dominevo/types`, and every manifest key is checked by
- * `camstackPackageSchema`.
+ * `dominevoPackageSchema`.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { KNOWN_CAP_NAMES } from '@dominevo/types'
-import { camstackPackageSchema } from './manifest-schema.js'
+import { dominevoPackageSchema } from './manifest-schema.js'
 
 export interface ManifestFinding {
   readonly level: 'error' | 'warn'
@@ -37,7 +37,7 @@ function packageNameOf(raw: unknown): string {
   return typeof name === 'string' ? name : '(unnamed)'
 }
 
-function camstackOf(raw: unknown): unknown {
+function dominevoOf(raw: unknown): unknown {
   if (typeof raw !== 'object' || raw === null) return undefined
   return Reflect.get(raw, 'dominevo')
 }
@@ -114,7 +114,7 @@ function checkAddonFiles(
 export async function validatePackageDir(pkgDir: string): Promise<readonly ManifestFinding[]> {
   const raw = readPackageJson(pkgDir)
   const name = packageNameOf(raw)
-  const parsed = camstackPackageSchema.safeParse(camstackOf(raw))
+  const parsed = dominevoPackageSchema.safeParse(dominevoOf(raw))
   if (!parsed.success) {
     return parsed.error.issues.map((issue) => ({
       level: 'error' as const,
