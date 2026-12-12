@@ -1,0 +1,5 @@
+{
+  "manifest.example-native-app.name": "App nativa di esempio",
+  "manifest.example-native-app.description": "Esempio di app nativa: un addon che porta un'app React Native nella shell del viewer, con una lista e un dettaglio alimentati da una sua route e un'impostazione salvata.",
+  "apps.exampleNativeApp": "App nativa di esempio"
+}

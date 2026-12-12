@@ -11,6 +11,7 @@ adds on the Connectivity page.
 | [`packages/example-service-integration`](packages/example-service-integration) | A `services` integration: typed webhook connection with a keychain secret, test, and the `log-destination` it provides. |
 | [`packages/example-exporter`](packages/example-exporter) | A `device-export` addon with several targets: exposure keyed by instance id, an `addon-action-button` in the instance form, and a per-instance state record. |
 | [`packages/example-app-page`](packages/example-app-page) | An app page: a Module Federation page remote plus an `app-source` entry, a route the addon serves with `ctx.dataPlane.serve`, a utilities-only stylesheet (`utilitiesCss`), and an en + it i18n catalog. Library components and tokens only. |
+| [`packages/example-native-app`](packages/example-native-app) | A native app inside the viewer shell: an `app-source` `rn-plugin` entry, a React Native bundle built with `dominevo-develop build-rn-plugin`, a list with pull-to-refresh and a pushed detail, a Settings toggle kept with async-storage, a route the addon serves with `ctx.dataPlane.serve`, and an en + it catalog. Host modules only. |
 | [`packages/example-bundle`](packages/example-bundle) | One package, three addons. Placement, a shared runner group, capabilities, a pip requirements file, and the rest of the manifest keys. |
 
 The matching guide is the docs page `develop/addon-examples`.
@@ -84,6 +85,7 @@ npm publish --workspace @dominevo/addon-example-device-integration --access publ
 npm publish --workspace @dominevo/addon-example-service-integration --access public
 npm publish --workspace @dominevo/addon-example-device-export --access public
 npm publish --workspace @dominevo/addon-example-app-page --access public
+npm publish --workspace @dominevo/addon-example-native-app --access public
 npm publish --workspace @dominevo/addon-example-bundle --access public
 ```
 
