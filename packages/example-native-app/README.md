@@ -9,9 +9,13 @@ What it shows:
 - `src/app-source.ts` - the declaration: `entry: { kind: 'rn-plugin', native, web, hostApi, version }`.
   It returns `[]` while the bundle is not built. `version` is the package version plus a hash
   of the bundles: it is the viewer's cache key.
-- `src/rn-app/` - the app. Sections through `AppSections` (Items, Settings), a list with
-  pull-to-refresh, a pushed detail screen that hides the section bar and answers Back, a Settings
-  toggle persisted with async-storage, and an en + it catalog picked from the viewer's language.
+- `src/rn-app/` - the app. `AppSections` draws two sections (Status, About) and the Settings entry
+  the kit appends. Status is the kit's `DataList` over a headless table (`status-table.ts`, from
+  `@dominevo/ui-library/headless`, bundled into the app): search and sort come with it, rows are
+  `DataListRow`, and a row opens a pushed detail screen that hides the section bar and answers Back.
+  `DataList` owns the scroll, so there is no pull-to-refresh: the toolbar's refresh action reloads.
+  About shows what the kit tells the app about where it runs. Settings holds a toggle persisted with
+  async-storage. The strings are an en + it catalog picked from the viewer's language.
 - `src/status-route.ts` - one route served with `ctx.dataPlane.serve` (`access: 'authenticated'`),
   read by the app through `useHubUrl` and `useAuthHeaders`. A failed read is an error with Retry,
   never an empty list.

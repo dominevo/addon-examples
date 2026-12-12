@@ -66,6 +66,7 @@
   "devDependencies": {
     "@dominevo/develop": "file:../../../camstack-server/.claude/worktrees/w1176-rnapps/packages/develop",
     "@dominevo/types": "^0.1.39",
+    "@dominevo/ui-library": "^0.1.57",
     "@dominevo/viewer-kit": "^0.1.1",
     "@types/node": "^24.10.1",
     "@types/react": "^19.0.0",
