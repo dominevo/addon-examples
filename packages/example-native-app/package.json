@@ -64,7 +64,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@dominevo/develop": "file:../../../camstack-server/.claude/worktrees/w1176-rnapps/packages/develop",
+    "@dominevo/develop": "^0.1.10",
     "@dominevo/types": "^0.1.39",
     "@dominevo/ui-library": "^0.1.57",
     "@dominevo/viewer-kit": "^0.1.1",
